@@ -1,4 +1,4 @@
-const CACHE = 'control-clinico-v1';
+const CACHE = 'control-clinico-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
