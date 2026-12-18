@@ -18,7 +18,6 @@ main{max-width:860px;margin:0 auto;padding:14px}
 .k{border-radius:14px;padding:10px;background:var(--bg)}.k small{color:var(--mu);display:block;font-size:11.5px}.k b{font-size:16px}
 .in,.ok{color:var(--in)}.ga,.bad{color:var(--ga)}.ap{color:var(--ap)}.pr{color:var(--pr)}
 input,select,textarea,button{font:inherit;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);padding:9px 11px;width:100%}
-textarea{resize:vertical;min-height:68px}
 button{cursor:pointer;width:auto;background:var(--pr);color:#fff;border:0;font-weight:600;border-radius:14px}
 button.s{background:var(--bg);color:var(--tx);border:1.5px solid var(--ln)}
 label{font-size:12px;color:var(--mu);display:block;margin:0 0 3px}
@@ -42,37 +41,47 @@ a.ver{display:block;padding:10px 12px;border-radius:14px;background:var(--bg);co
 .qbtn{border-radius:14px;padding:10px 8px;font-size:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
 .pill-urg{background:rgba(255,107,107,.16);color:var(--ga);border:1px solid rgba(255,107,107,.35)}
 .pill-soon{background:rgba(245,166,35,.16);color:var(--ap);border:1px solid rgba(245,166,35,.35)}
+textarea{font:inherit;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);padding:9px 11px;width:100%;resize:vertical;min-height:70px}
 .pill-ok{background:rgba(0,184,148,.16);color:var(--in);border:1px solid rgba(0,184,148,.35)}
 
 /* Cuadros de "Más" */
 .mas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:640px){.mas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mas-tile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px;border-radius:20px;background:var(--card);color:var(--tx);border:1.5px solid var(--ln);box-shadow:var(--sh);text-align:left;width:100%}
+@media(min-width:900px){.mas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mas-tile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px;border-radius:20px;background:var(--card);color:var(--tx);border:1.5px solid var(--ln);box-shadow:var(--sh);text-align:left;width:100%;font-weight:600}
 .mas-tile:active{transform:scale(.98)}
-.mas-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--bg)}
+.mas-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--bg);margin-bottom:4px}
 .mas-tile small{color:var(--mu);font-size:12px;font-weight:400}
 .back-btn{margin-bottom:12px;border-radius:999px;padding:8px 15px;font-size:13px}
 
-/* Semáforo y progreso en tratamientos */
+/* Tratamientos: semáforo y progreso */
 .trt-card{border-radius:18px;padding:13px;background:var(--bg);margin-bottom:10px;border:2px solid var(--ln)}
 .sem-verde{border-color:var(--in)}
-.sem-ambar{border-color:var(--ap);background:rgba(245,166,35,.07)}
-.sem-rojo{border-color:var(--ga);background:rgba(255,107,107,.08)}
+.sem-ambar{border-color:var(--ap);background:rgba(245,166,35,.08)}
+.sem-rojo{border-color:var(--ga);background:rgba(255,107,107,.09)}
 .pbar{height:8px;border-radius:999px;background:rgba(128,128,128,.22);overflow:hidden;margin:8px 0}
 .pbar>div{height:100%;border-radius:999px;background:var(--pr)}
+.sbtn{padding:6px 10px;font-size:12px}
 
 /* Resumen clínico imprimible */
 .doc-sheet{background:#fff;color:#111;border-radius:16px;padding:20px;border:1px solid #d6e0df}
 .doc-sheet h2,.doc-sheet h3{color:#0b4f48;margin:14px 0 6px}
-.doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;background:#f4f8f7;padding:10px 12px;border-radius:12px;font-size:13px}
-.doc-sheet table{color:#111}.doc-sheet th,.doc-sheet td{border-bottom:1px solid #cbd5d4}
+.doc-sheet h2{margin-top:0;font-size:19px}
+.doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;background:#f4f8f7;padding:10px 12px;border-radius:12px;font-size:13px}
+.doc-meta span{color:#5b6f6c;display:block;font-size:11px}
+.doc-sheet table{color:#111;font-size:12.5px}
+.doc-sheet th{background:#eaf3f1}
+.doc-sheet th,.doc-sheet td{border-bottom:1px solid #cbd5d4}
+.doc-note{white-space:pre-wrap;min-height:90px;border:1px solid #9fb3b0;border-radius:8px;padding:8px;font-size:13px}
+.doc-small{color:#5b6f6c;font-size:11.5px}
 
 @media print{
   header,nav,#toast,#ov,.no-print{display:none!important}
   body{background:#fff!important;color:#000!important;padding:0!important}
   main{max-width:100%!important;padding:0!important}
-  .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+  .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;background:#fff!important}
   .doc-sheet{border:0!important;padding:0!important}
+  .doc-sheet tr{page-break-inside:avoid}
 }
 </style></head><body>
 <header>
@@ -88,7 +97,7 @@ a.ver{display:block;padding:10px 12px;border-radius:14px;background:var(--bg);co
 <script>
 const VER='2.2',KEY='control_clinico_v21',OLD_KEYS=['control_clinico_v2','control_clinico_v1'],SCH=4;
 const VERSIONS=[
-  ['2.2','./','Versión 2.2 (actual · tratamientos por ciclo, Más en cuadros, signos vitales y fusión inteligente)'],
+  ['2.2','./','Versión 2.2 (actual · tratamientos por ciclo, Más en cuadros, signos vitales, resumen clínico y fusión inteligente)'],
   ['2.1','./v21/','Versión 2.1'],
   ['2.0','./v2/','Versión 2.0'],
   ['1.0','./v1/','Versión 1.0 (original)']
@@ -147,10 +156,9 @@ const GASTOS_META={
   estoma:['🟠 Estoma','estoma']
 };
 
-/* Sin pestañas duplicadas: Goteo sale de Meds */
 const SUBS_MEDS=[
-  ['med','💊 Medicamentos','med'],
-  ['plan','⏰ Horario 24h',null],
+  ['med','💊 Registro','med'],
+  ['plan','⏰ Tratamientos',null],
   ['solucion','🩺 Soluciones','solucion']
 ];
 
@@ -174,7 +182,6 @@ function def(){
     schema:SCH,
     profile:{name:'',dob:'',weight:'',height:'',blood:'',allergies:'',dx:'',doctor:'',emergencyPhone:'',photo:'',theme:'light'},
     records:[],
-    schedules:[],
     treatments:[],
     vitals:[],
     notes:[],
@@ -182,7 +189,7 @@ function def(){
       accent:'',fs:15,wk:'lun',start:'inicio',
       incInsensible:false,targetBal:0,
       countFoodFluid:false,prorateInfusion:true,
-      noconf:false,lastBk:'',
+      noconf:false,lastBk:'',lateMin:30,clinNote:'',
       gastosOrder:[...DEF_GASTOS_ORDER],
       quickButtons:DEF_QUICK.map(x=>({...x})),
       homeCards:{meds24:1,quick:1,breakdown:1,recent:1}
@@ -190,6 +197,16 @@ function def(){
   };
 }
 
+function normTrt(tr){
+  return{cycle:1,name:'',dose:'',via:'Oral',freqHours:0,durationType:'indefinite',limit:null,
+    startDate:iso(new Date()),startTime:nowTime(),status:'active',note:'',endDate:'',resumeAt:0,
+    created:Date.now(),updated:Date.now(),deleted:false,...tr};
+}
+function schedToTrt(sc){
+  return normTrt({id:sc.id,name:sc.name||'',dose:sc.dose||'',via:sc.via||'Oral',freqHours:sc.freqHours||0,
+    startDate:sc.startDate||iso(new Date()),startTime:sc.startTime||nowTime(),
+    status:sc.active===false?'paused':'active',deleted:!!sc.deleted,updated:sc.updated||Date.now()});
+}
 function migRec(r){
   return{note:'',aspect:'',time:'',endDate:'',endTime:'',dose:'',via:'',schedId:'',treatmentId:'',freqHours:0,portion:'',kg:0,...r};
 }
@@ -211,17 +228,21 @@ function load(){
     quickButtons:(s.ui&&Array.isArray(s.ui.quickButtons)&&s.ui.quickButtons.length)?s.ui.quickButtons:DEF_QUICK.map(x=>({...x}))
   };
   s.records=(s.records||[]).map(migRec);
-  s.schedules=(s.schedules||[]).map(x=>({active:true,note:'',via:'Oral',deleted:false,...x}));
-  s.treatments=(s.treatments||[]).map(tr=>({
-    cycle:1,name:'',dose:'',via:'Oral',freqHours:0,
-    durationType:'indefinite',limit:null,
-    startDate:iso(new Date()),startTime:nowTime(),
-    status:'active',note:'',updated:Date.now(),deleted:false,...tr
-  }));
-  s.vitals=(s.vitals||[]).map(v=>({
-    id:v.id||crypto.randomUUID(),date:v.date||iso(new Date()),time:v.time||nowTime(),
-    temp:'',sys:'',dia:'',hr:'',spo2:'',note:'',updated:v.updated||Date.now(),deleted:!!v.deleted
-  }));
+  s.treatments=(s.treatments||[]).map(normTrt);
+  const legacyIds=new Set();
+  (s.schedules||[]).forEach(sc=>{
+    if(!s.treatments.some(t=>t.id===sc.id)){s.treatments.push(schedToTrt(sc));legacyIds.add(sc.id);}
+  });
+  s.schedules=[];
+  s.records.forEach(r=>{
+    if(r.type!=='med'||r.treatmentId)return;
+    if(r.schedId&&s.treatments.some(t=>t.id===r.schedId)){r.treatmentId=r.schedId;return;}
+    if(!r.schedId&&legacyIds.size){
+      const tr=s.treatments.find(t=>legacyIds.has(t.id)&&norm(t.name)===norm(r.name)&&r.date>=t.startDate);
+      if(tr)r.treatmentId=tr.id;
+    }
+  });
+  s.vitals=(s.vitals||[]).map(v=>({temp:'',sys:'',dia:'',hr:'',spo2:'',note:'',updated:Date.now(),deleted:false,...v,id:v.id||crypto.randomUUID(),date:v.date||iso(new Date()),time:v.time||nowTime()}));
   s.notes=(s.notes||[]).map(n=>({id:n.id||crypto.randomUUID(),text:n.text||'',date:n.date||iso(new Date()),done:!!n.done,updated:n.updated||Date.now(),deleted:!!n.deleted}));
   const goOrder=(s.ui.gastosOrder||[]).filter(k=>DEF_GASTOS_ORDER.includes(k));
   DEF_GASTOS_ORDER.forEach(k=>{if(!goOrder.includes(k))goOrder.push(k)});
@@ -231,12 +252,11 @@ function load(){
   return s;
 }
 
-let S=load(),cur=S.ui.start||'inicio',SUB={gastos:S.ui.gastosOrder[0]||'fistula',meds:'med'},MAS_SUB=null,TRT_FILTER='active',LT=null,showF={},RES_PERIOD='dia',RES_DATE=iso(new Date());
+let S=load(),cur=S.ui.start||'inicio',SUB={gastos:S.ui.gastosOrder[0]||'fistula',meds:'med'},MAS_SUB=null,TRT_FILTER='active',CL_FROM=addDays(iso(new Date()),-6),CL_TO=iso(new Date()),LT=null,showF={},RES_PERIOD='dia',RES_DATE=iso(new Date());
 if(!TABS.some(x=>x[0]===cur))cur='inicio';
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const act=()=>S.records.filter(r=>!r.deleted);
 const recs=t=>act().filter(r=>r.type===t).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)||b.created-a.created);
-const scheds=()=>S.schedules.filter(x=>!x.deleted);
 const trts=()=>S.treatments.filter(x=>!x.deleted);
 const activeVitals=()=>S.vitals.filter(v=>!v.deleted).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
 const activeNotes=()=>S.notes.filter(n=>!n.deleted);
@@ -250,6 +270,7 @@ function calcAge(dob){
   return age>=0?age+' años':'';
 }
 
+/* ---------- Motor de Recordatorios y Autoajuste de Medicamentos ---------- */
 function parseDT(ds,ts){
   if(!ds)return null;
   const d=new Date(ds+'T'+(ts||'00:00'));
@@ -267,49 +288,81 @@ function fmtDTShort(d){
   return ds.slice(8)+'/'+ds.slice(5,7)+' '+tStr;
 }
 
-/* ---------- Tratamientos Separados (Ciclos, Duración y Semáforo) ---------- */
-function evalTreatment(tr){
-  const doses=act().filter(r=>r.type==='med'&&(r.treatmentId===tr.id||(!r.treatmentId&&norm(r.name)===norm(tr.name)&&r.date>=tr.startDate)))
+/* ---------- Tratamientos por ciclo (indeterminado / por dosis / por días) ---------- */
+const lateMin=()=>Math.max(5,parseInt(S.ui.lateMin,10)||30);
+const fmtMin=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');
+function addDays(ds,n){const d=new Date(ds+'T00:00');d.setDate(d.getDate()+n);return iso(d)}
+
+function trtDoses(tr){
+  return act().filter(r=>r.type==='med'&&r.treatmentId===tr.id)
     .map(r=>({r,dt:parseDT(r.date,r.time)}))
     .filter(x=>x.dt)
     .sort((a,b)=>b.dt-a.dt);
+}
 
-  const count=doses.length;
-  const now=new Date();
-  const start=parseDT(tr.startDate,tr.startTime)||now;
-  const elapsedDays=Math.max(1,Math.floor((now-start)/864e5)+1);
-
-  let progressText=`${count} dosis aplicadas (indeterminado)`;
-  let pct=0;
-  let completed=false;
+function evalTrt(tr){
+  const doses=trtDoses(tr),count=doses.length,now=new Date();
   const lim=parseInt(tr.limit,10)||0;
+  const start=parseDT(tr.startDate,tr.startTime)||now;
+  const dayStart=new Date(tr.startDate+'T00:00');
+  const today0=new Date(iso(now)+'T00:00');
+  const day=Math.max(1,Math.round((today0-dayStart)/864e5)+1);
+  let progress=`${count} dosis aplicadas (indeterminado)`,pct=null,complete=false,remaining=Infinity,endAt=null,endDateStr='';
 
   if(tr.durationType==='doses'&&lim>0){
-    progressText=`Dosis ${Math.min(count,lim)} / ${lim}`;
-    pct=Math.min(100,Math.round((count/lim)*100));
-    if(count>=lim)completed=true;
+    progress=`Dosis ${Math.min(count,lim)} / ${lim}`;
+    pct=Math.min(100,Math.round(count/lim*100));
+    remaining=Math.max(0,lim-count);
+    complete=count>=lim;
+    if(complete)endDateStr=doses[0]?doses[0].r.date:iso(now);
   }else if(tr.durationType==='days'&&lim>0){
-    progressText=`Día ${Math.min(elapsedDays,lim)} / ${lim} (${count} dosis)`;
-    pct=Math.min(100,Math.round((elapsedDays/lim)*100));
-    if(elapsedDays>lim)completed=true;
+    endAt=new Date(dayStart.getTime());endAt.setDate(endAt.getDate()+lim);
+    progress=`Día ${Math.min(day,lim)} / ${lim} · ${count} dosis`;
+    pct=Math.max(0,Math.min(100,Math.round((now-dayStart)/(endAt-dayStart)*100)));
+    complete=now>=endAt;
+    if(complete)endDateStr=addDays(tr.startDate,lim-1);
   }
 
-  const finished=tr.status==='finished'||completed;
-  let semClass='sem-verde',semLabel='Al día',diffMin=9999,nextDue=null;
+  const finished=tr.status==='finished'||complete;
+  const lm=lateMin();
+  let semClass='sem-verde',semLabel='Al día',diffMin=null,nextDue=null;
 
-  if(finished){
-    semClass='';
-    semLabel='Finalizado';
-  }else if(tr.freqHours>0){
-    const anchor=doses.length?doses[0].dt:start;
-    nextDue=doses.length?new Date(anchor.getTime()+tr.freqHours*36e5):new Date(start.getTime());
-    diffMin=Math.round((nextDue.getTime()-now.getTime())/60000);
-    if(diffMin<-30){semClass='sem-rojo';semLabel=`Atrasado ${Math.abs(diffMin)}m`;}
-    else if(diffMin<=30){semClass='sem-ambar';semLabel=diffMin>=0?`Toca en ${diffMin}m`:`Atrasado ${Math.abs(diffMin)}m`;}
-    else{semClass='sem-verde';semLabel=`Próx. ${fmtDTShort(nextDue)}`;}
-  }
+  if(finished){semClass='';semLabel='Finalizado';}
+  else if(tr.status==='paused'){semClass='';semLabel='Pausado';}
+  else if(tr.freqHours>0){
+    const step=tr.freqHours*36e5;
+    nextDue=doses.length?new Date(doses[0].dt.getTime()+step):new Date(start.getTime());
+    if(tr.resumeAt&&nextDue.getTime()<tr.resumeAt)nextDue=new Date(tr.resumeAt);
+    if((endAt&&nextDue>=endAt)||remaining===0){
+      nextDue=null;semClass='';semLabel='Sin más tomas pendientes';
+    }else{
+      diffMin=Math.round((nextDue.getTime()-now.getTime())/60000);
+      if(diffMin<-2*lm){semClass='sem-rojo';semLabel='Atrasado '+fmtMin(-diffMin);}
+      else if(diffMin<-lm){semClass='sem-ambar';semLabel='Atrasado '+fmtMin(-diffMin);}
+      else if(diffMin<=0){semLabel='Toca ahora'+(diffMin<0?` (hace ${-diffMin} min)`:'');}
+      else if(diffMin<=30){semLabel=`Toca en ${diffMin} min`;}
+      else{semLabel='Próx. '+fmtDTShort(nextDue);}
+    }
+  }else{semClass='';semLabel='Sin horario fijo';}
 
-  return{count,elapsedDays,progressText,pct,finished,semClass,semLabel,diffMin,nextDue,lastDose:doses[0]?.dt||null};
+  return{count,day,progress,pct,finished,complete,remaining,endAt,endDateStr,semClass,semLabel,diffMin,nextDue,lastDose:doses[0]?doses[0].dt:null};
+}
+
+/* Marca como finalizados los tratamientos que ya cumplieron sus dosis o sus días */
+function refreshTrts(notify){
+  const done=[];
+  trts().forEach(tr=>{
+    if(tr.status==='finished')return;
+    const ev=evalTrt(tr);
+    if(ev.complete){
+      tr.status='finished';
+      tr.endDate=ev.endDateStr||iso(new Date());
+      tr.updated=Date.now();
+      done.push(tr.name+(tr.cycle>1?' (ciclo '+tr.cycle+')':''));
+    }
+  });
+  if(done.length){save();if(notify)toast('🏁 Tratamiento finalizado: '+done.join(', '),4500);}
+  return done.length>0;
 }
 
 function nextCycleNumber(name){
@@ -317,210 +370,88 @@ function nextCycleNumber(name){
   return same.length?Math.max(...same.map(x=>x.cycle||1))+1:1;
 }
 
-function openTreatmentModal(existing=null,prefillName=''){
-  const tr=existing||{};
-  ov(`<div class=card><h3>${tr.id?'✏️ Editar tratamiento':'➕ Nuevo tratamiento / ciclo'}</h3>
-    <div class=f>
-      ${fi('Medicamento','tr_name',tr.name||prefillName,'text','list=cl placeholder="Ej. Amoxicilina"')}
-      ${fi('Dosis','tr_dose',tr.dose||'','text','placeholder="Ej. 500 mg"')}
-      ${fs('Vía','tr_via',OPT_VIA,tr.via||'Oral')}
-      ${fs('Frecuencia','tr_freq',OPT_FREQ,String(tr.freqHours||''))}
-      ${fs('Duración del ciclo','tr_dur',[['indefinite','Indeterminado (continuo)'],['days','Por cantidad de días'],['doses','Por cantidad de dosis']],tr.durationType||'indefinite','onchange="q(\'tr_limw\').classList.toggle(\'hid\',this.value===\'indefinite\')"')}
-      <div id=tr_limw class="${(tr.durationType||'indefinite')==='indefinite'?'hid':''}">${fi('Cantidad (días o dosis)','tr_lim',tr.limit||'','number','min=1 step=1 placeholder="Ej. 7 o 21"')}</div>
-      ${fi('Fecha inicio','tr_sd',tr.startDate||iso(new Date()),'date')}
-      ${fi('Hora inicio','tr_st',tr.startTime||nowTime(),'time')}
-      ${fi('Nota / indicación','tr_note',tr.note||'','text')}
-    </div>
-    <div class=bar>
-      <button onclick="saveTreatment('${tr.id||''}')">Guardar ciclo</button>
-      <button class=s onclick="closeOv()">Cancelar</button>
-    </div>
-  </div>`);
-}
-
-function saveTreatment(id){
-  const name=q('tr_name').value.trim();
-  if(!name)return alert('Escribe el nombre del medicamento.');
-  const dur=q('tr_dur').value;
-  const lim=dur==='indefinite'?null:(parseInt(q('tr_lim').value,10)||0);
-  if(dur!=='indefinite'&&(!lim||lim<=0))return alert('Indica una cantidad válida de días o dosis.');
-  const freq=parseInt(q('tr_freq').value,10)||0;
-  const data={
-    name,
-    dose:q('tr_dose').value.trim()||'1 dosis',
-    via:q('tr_via').value,
-    freqHours:freq,
-    durationType:dur,
-    limit:lim,
-    startDate:q('tr_sd').value||iso(new Date()),
-    startTime:q('tr_st').value||nowTime(),
-    note:q('tr_note').value.trim(),
-    updated:Date.now()
-  };
-  if(id){
-    Object.assign(S.treatments.find(x=>x.id===id),data);
-  }else{
-    S.treatments.push({id:crypto.randomUUID(),cycle:nextCycleNumber(name),status:'active',deleted:false,...data});
-  }
-  save();cl();closeOv();render();toast('✅ Tratamiento guardado');
-}
-
-function logTreatmentDose(trId){
-  const tr=S.treatments.find(x=>x.id===trId);if(!tr)return;
-  S.records.push(migRec({
-    id:crypto.randomUUID(),type:'med',treatmentId:tr.id,
-    date:iso(new Date()),time:nowTime(),
-    name:tr.name,dose:tr.dose,via:tr.via||'Oral',
-    note:`Ciclo #${tr.cycle||1}`,created:Date.now(),updated:Date.now(),deleted:false
-  }));
-  const ev=evalTreatment(tr);
-  if(ev.finished)tr.status='finished';
-  tr.updated=Date.now();
-  save();render();
-  toast(ev.finished?`🏁 ${tr.name} (Ciclo #${tr.cycle}) completado`:`✅ Dosis de ${tr.name} registrada`);
-}
-
-function toggleTreatmentStatus(trId){
-  const tr=S.treatments.find(x=>x.id===trId);if(!tr)return;
-  tr.status=tr.status==='finished'?'active':'finished';
-  tr.updated=Date.now();
-  save();render();
-}
-
-function restartTreatmentCycle(trId){
-  const tr=S.treatments.find(x=>x.id===trId);if(!tr)return;
-  const newTr={
-    ...tr,
-    id:crypto.randomUUID(),
-    cycle:nextCycleNumber(tr.name),
-    startDate:iso(new Date()),
-    startTime:nowTime(),
-    status:'active',
-    updated:Date.now(),
-    deleted:false
-  };
-  S.treatments.push(newTr);
-  save();render();toast(`🔄 Nuevo ciclo #${newTr.cycle} iniciado para ${tr.name}`);
-}
-
-function delTreatment(trId){
-  if(!confirm('¿Eliminar este ciclo de tratamiento? (Sus tomas históricas se conservan)'))return;
-  const tr=S.treatments.find(x=>x.id===trId);
-  if(tr){tr.deleted=true;tr.updated=Date.now();save();render();}
-}
-
-function treatmentsSection(){
-  const all=trts();
-  const list=all.filter(tr=>{
-    const ev=evalTreatment(tr);
-    return TRT_FILTER==='finished'?ev.finished:!ev.finished;
-  });
-  return`<div class=card>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <h3 style="margin:0">🧬 Tratamientos por ciclo (${all.length})</h3>
-      <button style="padding:7px 12px;font-size:12.5px" onclick="openTreatmentModal()">+ Nuevo ciclo</button>
-    </div>
-    <div class=bar style="margin-top:8px">
-      <button class="${TRT_FILTER==='active'?'':'s'}" style="padding:6px 12px;font-size:12.5px" onclick="TRT_FILTER='active';render()">Activos</button>
-      <button class="${TRT_FILTER==='finished'?'':'s'}" style="padding:6px 12px;font-size:12.5px" onclick="TRT_FILTER='finished';render()">Finalizados</button>
-    </div>
-    <div style="margin-top:10px">
-      ${list.length?list.map(tr=>{
-        const ev=evalTreatment(tr);
-        const durBadge=tr.durationType==='indefinite'?'Indeterminado':tr.durationType==='days'?`${tr.limit} días`:`${tr.limit} dosis`;
-        return`<div class="trt-card ${ev.semClass}">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-            <div>
-              <b>${esc(tr.name)}</b> <span class=chip>Ciclo #${tr.cycle||1}</span> <span class=chip>${durBadge}</span>${ev.semLabel?`<span class="chip ${ev.semClass==='sem-rojo'?'pill-urg':ev.semClass==='sem-ambar'?'pill-soon':'pill-ok'}">${esc(ev.semLabel)}</span>`:''}
-              <br><small style="color:var(--mu)">${esc(tr.dose)} · ${esc(tr.via)} · Inicio: ${tr.startDate}</small>
-            </div>
-            <div style="display:flex;gap:4px">
-              ${!ev.finished?`<button style="padding:6px 10px;font-size:12px" onclick="logTreatmentDose('${tr.id}')">✅ Dosis</button>`:`<button class=s style="padding:6px 10px;font-size:12px" onclick="restartTreatmentCycle('${tr.id}')">🔄 Nuevo ciclo</button>`}
-            </div>
-          </div>
-          <div style="font-size:12.5px;margin-top:6px"><b>${ev.progressText}</b>${tr.freqHours?` · Cada ${tr.freqHours}h`:''}</div>
-          ${tr.durationType!=='indefinite'?`<div class=pbar><div style="width:${ev.pct}%"></div></div>`:''}
-          <div class=bar style="margin-top:6px">
-            <button class=s style="padding:4px 9px;font-size:11.5px" onclick="openTreatmentModal(S.treatments.find(x=>x.id==='${tr.id}'))">✏️ Editar</button>
-            <button class=s style="padding:4px 9px;font-size:11.5px" onclick="toggleTreatmentStatus('${tr.id}')">${ev.finished?'Reactivar':'Marcar finalizado'}</button>
-            <button class=del onclick="delTreatment('${tr.id}')">🗑️</button>
-          </div>
-        </div>`;
-      }).join(''):`<small style="color:var(--mu)">No hay tratamientos ${TRT_FILTER==='finished'?'finalizados':'activos'}.</small>`}
-    </div>
-  </div>`;
-}
-
-/* ---------- Recordatorios y Autoajuste 24h ---------- */
 function getMedPlan(){
-  const now=new Date(),nowMs=now.getTime(),lim24=nowMs+24*36e5;
-  const items=[];
-  scheds().filter(sc=>sc.active&&sc.freqHours>0).forEach(sc=>{
-    const doses=act().filter(r=>r.type==='med'&&(r.schedId===sc.id||(!r.schedId&&norm(r.name)===norm(sc.name))))
-      .map(r=>({r,dt:parseDT(r.date,r.time)}))
-      .filter(x=>x.dt)
-      .sort((a,b)=>b.dt-a.dt);
-    let anchor=doses.length?doses[0].dt:parseDT(sc.startDate,sc.startTime);
-    if(!anchor)return;
-    const stepMs=sc.freqHours*36e5;
-    let nextDt=doses.length?new Date(anchor.getTime()+stepMs):new Date(anchor.getTime());
-    let guard=0;
-    while(nextDt.getTime()<=lim24&&guard++<24){
-      const diffMin=Math.round((nextDt.getTime()-nowMs)/60000);
-      items.push({sched:sc,due:new Date(nextDt.getTime()),diffMin,lastDose:doses.length?doses[0].dt:null});
-      nextDt=new Date(nextDt.getTime()+stepMs);
+  const now=new Date(),nowMs=now.getTime(),lim24=nowMs+24*36e5,items=[];
+  trts().filter(t=>t.status==='active'&&t.freqHours>0).forEach(tr=>{
+    const ev=evalTrt(tr);
+    if(ev.finished||!ev.nextDue)return;
+    const step=tr.freqHours*36e5;
+    let n=0,nd=new Date(ev.nextDue.getTime());
+    while(nd.getTime()<=lim24&&n<24&&n<ev.remaining&&(!ev.endAt||nd<ev.endAt)){
+      items.push({
+        tr,
+        due:new Date(nd.getTime()),
+        diffMin:Math.round((nd.getTime()-nowMs)/60000),
+        lastDose:ev.lastDose,
+        isFirst:n===0
+      });
+      n++;nd=new Date(nd.getTime()+step);
     }
   });
   return items.sort((a,b)=>a.due-b.due);
 }
 
-function logScheduledDose(schedId,customTime=false){
-  const sc=S.schedules.find(x=>x.id===schedId);if(!sc)return;
-  if(customTime){
-    ov(`<div class=card><h3>💊 Registrar toma: ${esc(sc.name)}</h3>
+function giveDose(id,custom=false){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  if(custom){
+    ov(`<div class=card><h3>💊 Registrar toma: ${esc(tr.name)}</h3>
+      <small style="color:var(--mu)">Si se dio antes o después de la hora prevista, la siguiente toma se recalcula${tr.freqHours>0?` cada <b>${tr.freqHours} h</b>`:''} a partir de la hora real que indiques.</small>
       <div class=f style="margin-top:10px">
-        ${fi('Fecha real','ld_d',iso(new Date()),'date')}
-        ${fi('Hora real','ld_t',nowTime(),'time')}
-        ${fi('Cantidad','ld_q',sc.dose,'text')}
-        ${fi('Nota','ld_n','','text')}
+        ${fi('Fecha real de toma','ld_d',iso(new Date()),'date')}
+        ${fi('Hora real de toma','ld_t',nowTime(),'time')}
+        ${fi('Cantidad administrada','ld_q',tr.dose,'text')}
+        ${fi('Nota (opcional)','ld_n','','text','placeholder="Ej. Se retrasó 40 min"')}
       </div>
       <div class=bar>
-        <button onclick="confirmScheduledDose('${sc.id}',q('ld_d').value,q('ld_t').value,q('ld_q').value,q('ld_n').value)">✅ Confirmar</button>
+        <button onclick="confirmDose('${tr.id}',q('ld_d').value,q('ld_t').value,q('ld_q').value,q('ld_n').value)">✅ Confirmar</button>
         <button class=s onclick="closeOv()">Cancelar</button>
       </div>
     </div>`);
     return;
   }
-  confirmScheduledDose(sc.id,iso(new Date()),nowTime(),sc.dose,'');
+  confirmDose(tr.id,iso(new Date()),nowTime(),tr.dose,'');
 }
 
-function confirmScheduledDose(schedId,d,t,dose,note){
-  const sc=S.schedules.find(x=>x.id===schedId);if(!sc)return;
-  const activeTr=trts().find(tr=>evalTreatment(tr).finished===false&&norm(tr.name)===norm(sc.name));
+function confirmDose(id,d,t,dose,note){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
   S.records.push(migRec({
-    id:crypto.randomUUID(),type:'med',schedId:sc.id,treatmentId:activeTr?activeTr.id:'',
-    date:d||iso(new Date()),time:t||nowTime(),name:sc.name,dose:dose||sc.dose,via:sc.via||'Oral',
-    note:note.trim(),created:Date.now(),updated:Date.now(),deleted:false
+    id:crypto.randomUUID(),
+    type:'med',
+    treatmentId:tr.id,
+    date:d||iso(new Date()),
+    time:t||nowTime(),
+    name:tr.name,
+    dose:dose||tr.dose,
+    via:tr.via||'Oral',
+    note:(note||'').trim(),
+    created:Date.now(),
+    updated:Date.now(),
+    deleted:false
   }));
-  if(activeTr&&evalTreatment(activeTr).finished)activeTr.status='finished';
   save();cl();closeOv();render();
-  toast(`✅ ${sc.name} registrado`);
+  if(tr.status!=='finished')toast(`✅ ${tr.name} registrado`+(tr.freqHours>0?` · próxima toma ajustada (+${tr.freqHours} h)`:''));
 }
 
-/* ---------- Prorrateo y Balance ---------- */
+/* ---------- Prorrateo Diario de Soluciones / NPT en Rango de Fechas ---------- */
 function solutionMlInRange(r,from,to){
   const totalMl=parseFloat(r.ml)||0;
   if(totalMl<=0)return 0;
   const startDt=parseDT(r.date,r.time||'00:00');
   const endDt=parseDT(r.endDate||r.date,r.endTime||(r.endDate?'23:59':(r.time||'00:00')));
+
   if(!S.ui.prorateInfusion||!startDt||!endDt||endDt<=startDt){
     return (r.date>=from&&r.date<=to)?totalMl:0;
   }
-  const winStart=new Date(from+'T00:00:00'),winEnd=new Date(to+'T23:59:59.999');
+
+  const winStart=new Date(from+'T00:00:00');
+  const winEnd=new Date(to+'T23:59:59.999');
   const ovStart=new Date(Math.max(startDt.getTime(),winStart.getTime()));
   const ovEnd=new Date(Math.min(endDt.getTime(),winEnd.getTime()));
   if(ovEnd<=ovStart)return 0;
-  return totalMl*((ovEnd.getTime()-ovStart.getTime())/(endDt.getTime()-startDt.getTime()));
+
+  const totalMs=endDt.getTime()-startDt.getTime();
+  const ovMs=ovEnd.getTime()-ovStart.getTime();
+  return totalMl*(ovMs/totalMs);
 }
 
 function latestWeightKg(){
@@ -528,10 +459,15 @@ function latestWeightKg(){
   if(pList.length)return parseFloat(pList[0].kg);
   return parseFloat(S.profile.weight)||0;
 }
-function insensiblePerDay(){const w=latestWeightKg();return(S.ui.incInsensible&&w>0)?Math.round(w*12):0;}
+
+function insensiblePerDay(){
+  const w=latestWeightKg();
+  return(S.ui.incInsensible&&w>0)?Math.round(w*12):0;
+}
 
 function calcBalance(from,to){
-  const today=iso(new Date()),effTo=to>today?today:to;
+  const today=iso(new Date());
+  const effTo=to>today?today:to;
   const list=act().filter(r=>r.date>=from&&r.date<=to);
   let orina=0,estoma=0,fistula=0,oral=0,comidaMl=0,comidasCount=0;
   list.forEach(r=>{
@@ -542,29 +478,1538 @@ function calcBalance(from,to){
     else if(r.type==='oral')oral+=v;
     else if(r.type==='comida'){comidasCount++;comidaMl+=v;}
   });
+
   let sol=0;
-  act().filter(r=>r.type==='solucion').forEach(r=>{sol+=solutionMlInRange(r,from,to);});
+  act().filter(r=>r.type==='solucion').forEach(r=>{
+    sol+=solutionMlInRange(r,from,to);
+  });
+
   const d1=new Date(from+'T00:00'),d2=new Date(effTo+'T00:00');
   const elapsedDays=effTo<from?0:Math.max(1,Math.round((d2-d1)/864e5)+1);
   const dTotalEnd=new Date(to+'T00:00');
   const totalPeriodDays=Math.max(1,Math.round((dTotalEnd-d1)/864e5)+1);
+
   const insens=insensiblePerDay()*elapsedDays;
   const egresos=orina+estoma+fistula+insens;
   const ingestaLiquida=sol+oral+(S.ui.countFoodFluid?comidaMl:0);
   const balTotal=ingestaLiquida-egresos;
   const meta=parseFloat(S.ui.targetBal)||0;
   const faltanteOral=Math.max(0,(meta*elapsedDays)-balTotal);
+
   return{orina,estoma,fistula,insens,egresos,sol,oral,comidaMl,comidasCount,ingestaLiquida,balTotal,faltanteOral,elapsedDays,totalPeriodDays};
 }
 
 function medStatsInRange(from,to){
   const inR=recs('med').filter(r=>r.date>=from&&r.date<=to);
   const byName={};
-  inR.forEach(r=>{const k=(r.name||'Medicamento').trim();byName[k]=(byName[k]||0)+1;});
+  inR.forEach(r=>{
+    const k=(r.name||'Medicamento').trim();
+    byName[k]=(byName[k]||0)+1;
+  });
   const top=Object.entries(byName).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const planCount=getMedPlan().filter(p=>{const ds=iso(p.due);return ds>=from&&ds<=to;}).length;
+  const planCount=getMedPlan().filter(p=>{
+    const ds=iso(p.due);
+    return ds>=from&&ds<=to;
+  }).length;
   return{totalDoses:inR.length,distinctMeds:Object.keys(byName).length,top,planCount};
 }
 
 function getRanges(){
-  const d=new Date(),w
+  const d=new Date();
+  const w=S.ui.wk==='dom'?d.getDay():(d.getDay()+6)%7;
+  const ws=new Date(d);ws.setDate(d.getDate()-w);
+  const we=new Date(ws);we.setDate(ws.getDate()+6);
+  const ym=d.getFullYear()+'-'+p2(d.getMonth()+1);
+  const ld=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  return{
+    dia:[RES_DATE,RES_DATE,'Día: '+RES_DATE],
+    semana:[iso(ws),iso(we),'Semana ('+iso(ws)+' al '+iso(we)+')'],
+    mes:[ym+'-01',ym+'-'+p2(ld),'Mes ('+MES[d.getMonth()]+' '+d.getFullYear()+')']
+  };
+}
+
+/* ---------- Interfaz Base ---------- */
+function nav(){
+  $('#nv').innerHTML=TABS.map(([k,l,i])=>`<button class="${cur===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('');
+}
+function go(k,keep){cur=k;if(k==='mas'&&!keep)MAS_SUB=null;nav();render();scrollTo(0,0)}
+
+function theme(){
+  document.documentElement.dataset.theme=S.profile.theme;
+  const st=document.documentElement.style;
+  st.setProperty('--fs',(S.ui.fs||15)+'px');
+  if(S.ui.accent){st.setProperty('--pr',S.ui.accent);st.setProperty('--pr2',S.ui.accent+'cc')}
+  else{st.removeProperty('--pr');st.removeProperty('--pr2')}
+  const a=$('#av'),d=new Date();
+  a.style.backgroundImage=S.profile.photo?`url(${S.profile.photo})`:'';
+  a.textContent=S.profile.photo?'':'👤';
+  const age=calcAge(S.profile.dob);
+  const w=latestWeightKg();
+  $('#hi').textContent=S.profile.name?S.profile.name+(age?' · '+age:''):'Control Clínico';
+  $('#dt').textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})+(w>0?' · '+w+' kg':'');
+}
+
+function cl(){
+  const names=[...new Set([...act().filter(r=>r.type==='med'||r.type==='solucion').map(r=>r.name),...trts().map(s=>s.name)].filter(Boolean))];
+  $('#cl').innerHTML=names.map(c=>`<option value="${esc(c)}">`).join('');
+}
+
+const seg=(k,o)=>`<div class=seg>${o.map(([v,l])=>`<button class="${SUB[k]===v?'':'s'}" onclick="SUB['${k}']='${v}';render()">${l}</button>`).join('')}</div>`;
+const kp=(l,v,c='')=>`<div class=k><small>${l}</small><b class="${c}">${v}</b></div>`;
+const fi=(l,id,v='',ty='text',x='')=>`<div><label>${l}</label><input id=${id} type=${ty} value="${esc(v)}" ${x}></div>`;
+const fs=(l,id,o,v='',x='')=>`<div><label>${l}</label><select id=${id} ${x}>${o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select></div>`;
+
+function render(){
+  const m=$('#m');LT=null;
+  refreshTrts(true);
+  if(cur==='inicio')return home();
+  if(cur==='resumen')return resumen();
+  if(cur==='mas')return masView();
+  if(cur==='orina'){
+    m.innerHTML=formCard('orina')+listBox('orina');
+    LT='orina';list();return;
+  }
+  if(cur==='gastos'){
+    const L=S.ui.gastosOrder.map(k=>[k,GASTOS_META[k][0],GASTOS_META[k][1]]);
+    if(!S.ui.gastosOrder.includes(SUB.gastos))SUB.gastos=L[0][0];
+    const h=seg('gastos',L.map(x=>[x[0],x[1]]));
+    const t=(L.find(x=>x[0]===SUB.gastos)||L[0])[2];
+    m.innerHTML=h+formCard(t)+listBox(t);
+    LT=t;list();return;
+  }
+  if(cur==='meds'){
+    if(!SUBS_MEDS.some(x=>x[0]===SUB.meds))SUB.meds='med';
+    const h=seg('meds',SUBS_MEDS.map(x=>[x[0],x[1]]));
+    if(SUB.meds==='plan'){m.innerHTML=h+trtView();return;}
+    const t=SUB.meds;
+    m.innerHTML=h+formCard(t)+listBox(t);
+    LT=t;list();return;
+  }
+}
+
+/* ---------- Pestaña "Más": menú de cuadros ---------- */
+const MAS_TILES=[
+  ['peso','⚖️','Peso','Control y tendencia'],
+  ['vitales','🌡️','Signos vitales','Temp., presión, pulso y SpO₂'],
+  ['clinico','📄','Resumen clínico','Hoja imprimible / PDF para el médico'],
+  ['sim','🧮','Goteo','Calculadora de venoclisis'],
+  ['notas','📌','Notas','Pendientes para el turno o médico']
+];
+
+function masView(){
+  const m=$('#m');
+  if(!MAS_SUB||!MAS_TILES.some(x=>x[0]===MAS_SUB)){
+    MAS_SUB=null;
+    m.innerHTML=`<div class=mas-grid>${MAS_TILES.map(([k,i,t,s])=>`<button class=mas-tile onclick="MAS_SUB='${k}';render();scrollTo(0,0)"><span class=mas-ico>${i}</span><span>${t}</span><small>${s}</small></button>`).join('')}</div>`;
+    return;
+  }
+  const back=`<button class="s back-btn no-print" onclick="MAS_SUB=null;render();scrollTo(0,0)">← Volver a Más</button>`;
+  let body='';
+  if(MAS_SUB==='peso')body=weightSection();
+  else if(MAS_SUB==='vitales')body=vitalsSection();
+  else if(MAS_SUB==='clinico')body=clinView();
+  else if(MAS_SUB==='sim')body=dripSim();
+  else if(MAS_SUB==='notas')body=notesSection();
+  m.innerHTML=back+body;
+  if(MAS_SUB==='sim'){runDrip();runCheck();}
+}
+
+/* ---------- Signos vitales rápidos ---------- */
+const hasV=x=>x!==''&&x!=null&&!isNaN(x);
+function vitalChips(v){
+  return[
+    hasV(v.temp)?`🌡️ ${v.temp} °C`:'',
+    hasV(v.sys)&&hasV(v.dia)?`🩸 ${v.sys}/${v.dia} mmHg`:'',
+    hasV(v.hr)?`❤️ ${v.hr} lpm`:'',
+    hasV(v.spo2)?`🫁 SpO₂ ${v.spo2} %`:''
+  ].filter(Boolean);
+}
+function vitalsSection(){
+  const list=activeVitals(),last=list[0];
+  return`
+  <div class=card>
+    <h3>🌡️ Última medición</h3>
+    ${last?`<div class=g>
+      ${kp('Temperatura',hasV(last.temp)?last.temp+' °C':'—')}
+      ${kp('Presión arterial',hasV(last.sys)&&hasV(last.dia)?last.sys+'/'+last.dia:'—')}
+      ${kp('Frec. cardiaca',hasV(last.hr)?last.hr+' lpm':'—')}
+      ${kp('SpO₂',hasV(last.spo2)?last.spo2+' %':'—')}
+    </div><small style="color:var(--mu);display:block;margin-top:8px">📅 ${last.date} · 🕒 ${last.time}</small>`
+    :'<small style="color:var(--mu)">Aún no hay signos vitales registrados.</small>'}
+  </div>
+  <div class=card>
+    <h3>➕ Registrar signos vitales</h3>
+    <small style="color:var(--mu);display:block;margin-bottom:8px">Llena solo lo que hayas medido.</small>
+    <div class=f>
+      ${fi('Fecha','vt_d',iso(new Date()),'date')}
+      ${fi('Hora','vt_t',nowTime(),'time')}
+      ${fi('Temperatura (°C)','vt_temp','','number','step=0.1 min=30 max=45 placeholder="Ej. 36.8"')}
+      ${fi('Presión sistólica','vt_sys','','number','step=1 min=40 max=300 placeholder="Ej. 120"')}
+      ${fi('Presión diastólica','vt_dia','','number','step=1 min=20 max=200 placeholder="Ej. 80"')}
+      ${fi('Frec. cardiaca (lpm)','vt_hr','','number','step=1 min=20 max=250 placeholder="Ej. 72"')}
+      ${fi('Saturación O₂ (%)','vt_spo2','','number','step=1 min=50 max=100 placeholder="Ej. 97"')}
+      ${fi('Nota (opcional)','vt_n','','text','placeholder="Ej. En reposo, con fiebre"')}
+    </div>
+    <div class=bar><button onclick=addVital()>Guardar signos vitales</button></div>
+  </div>
+  <div class=card>
+    <h3>📜 Historial (${list.length})</h3>
+    ${list.length?list.map((v,i)=>`<div class=row>
+      <div class=n style="background:#e17055">${list.length-i}</div>
+      <div>${vitalChips(v).map(c=>`<span class=chip>${c}</span>`).join('')}${v.note?`<br><small>📝 ${esc(v.note)}</small>`:''}<br><small>📅 ${v.date} · 🕒 ${v.time}</small></div>
+      <div><button class=del style="color:var(--pr)" onclick="editVital('${v.id}')">✏️</button><button class=del onclick="delVital('${v.id}')">🗑️</button></div>
+    </div>`).join(''):'<small style="color:var(--mu)">Sin registros.</small>'}
+  </div>`;
+}
+function readVital(p){
+  const g=i=>q(i).value;
+  const num=i=>{const v=parseFloat(g(i));return isNaN(v)?'':v};
+  const v={date:g(p+'_d')||iso(new Date()),time:g(p+'_t')||nowTime(),temp:num(p+'_temp'),sys:num(p+'_sys'),dia:num(p+'_dia'),hr:num(p+'_hr'),spo2:num(p+'_spo2'),note:g(p+'_n').trim()};
+  if(![v.temp,v.sys,v.dia,v.hr,v.spo2].some(hasV)){alert('Anota al menos un signo vital.');return null;}
+  if(hasV(v.sys)!==hasV(v.dia)){alert('Para la presión arterial anota sistólica y diastólica.');return null;}
+  return v;
+}
+function addVital(){
+  const v=readVital('vt');if(!v)return;
+  S.vitals.unshift({id:crypto.randomUUID(),...v,updated:Date.now(),deleted:false});
+  save();render();toast('🌡️ Signos vitales guardados');
+}
+function editVital(id){
+  const v=S.vitals.find(x=>x.id===id);if(!v)return;
+  ov(`<div class=card><h3>✏️ Editar signos vitales</h3><div class=f>
+    ${fi('Fecha','ev_d',v.date,'date')}${fi('Hora','ev_t',v.time,'time')}
+    ${fi('Temperatura (°C)','ev_temp',v.temp,'number','step=0.1')}
+    ${fi('Sistólica','ev_sys',v.sys,'number','step=1')}${fi('Diastólica','ev_dia',v.dia,'number','step=1')}
+    ${fi('Frec. cardiaca','ev_hr',v.hr,'number','step=1')}${fi('SpO₂ (%)','ev_spo2',v.spo2,'number','step=1')}
+    ${fi('Nota','ev_n',v.note||'','text')}
+  </div><div class=bar><button onclick="saveVitalEdit('${id}')">Guardar</button><button class=s onclick="closeOv()">Cancelar</button></div></div>`);
+}
+function saveVitalEdit(id){
+  const v=S.vitals.find(x=>x.id===id);if(!v)return;
+  const n=readVital('ev');if(!n)return;
+  Object.assign(v,n,{updated:Date.now()});
+  save();closeOv();render();toast('✅ Actualizado');
+}
+function delVital(id){
+  if(!S.ui.noconf&&!confirm('¿Eliminar este registro de signos vitales?'))return;
+  const v=S.vitals.find(x=>x.id===id);
+  if(v){v.deleted=true;v.updated=Date.now();save();render();toast('🗑️ Eliminado');}
+}
+
+/* ---------- Resumen clínico imprimible ---------- */
+function clinRange(){
+  let from=CL_FROM||addDays(iso(new Date()),-6),to=CL_TO||iso(new Date()),capped=false;
+  if(from>to)[from,to]=[to,from];
+  if(Math.round((new Date(to+'T00:00')-new Date(from+'T00:00'))/864e5)>30){from=addDays(to,-30);capped=true;}
+  return{from,to,capped};
+}
+function clinData(){
+  const{from,to,capped}=clinRange();
+  const rows=[];
+  for(let ds=from;ds<=to;ds=addDays(ds,1))rows.push({ds,b:calcBalance(ds,ds)});
+  const tot=calcBalance(from,to);
+  const weights=recs('peso').filter(r=>r.date>=from&&r.date<=to&&(parseFloat(r.kg)||0)>0).reverse();
+  const vitals=activeVitals().filter(v=>v.date>=from&&v.date<=to).slice(0,12);
+  const aT=trts().filter(t=>t.status!=='finished').sort((a,b)=>norm(a.name).localeCompare(norm(b.name)));
+  const fT=trts().filter(t=>t.status==='finished'&&t.startDate<=to&&(t.endDate||t.startDate)>=from)
+    .sort((a,b)=>(b.endDate||'').localeCompare(a.endDate||''));
+  const loose={};
+  recs('med').filter(r=>r.date>=from&&r.date<=to&&!(r.treatmentId&&S.treatments.some(t=>t.id===r.treatmentId&&!t.deleted)))
+    .forEach(r=>{const k=(r.name||'Medicamento')+(r.dose?' · '+r.dose:'');loose[k]=(loose[k]||0)+1;});
+  return{from,to,capped,rows,tot,weights,vitals,aT,fT,loose};
+}
+const dm=ds=>ds.slice(8)+'/'+ds.slice(5,7);
+const sgn=n=>(n>=0?'+':'')+fmtMl(n);
+function trtLine(t){
+  const ev=evalTrt(t);
+  const dur=t.durationType==='doses'?`${t.limit} dosis`:t.durationType==='days'?`${t.limit} días`:'indeterminado';
+  const freq=t.freqHours>0?`cada ${t.freqHours} h`:'sin horario fijo';
+  return{ev,dur,freq};
+}
+
+function clinView(){
+  const D=clinData(),P=S.profile,age=calcAge(P.dob),w=latestWeightKg();
+  const meta=[['Paciente',P.name||'—'],['Edad',age||'—'],['Peso actual',w?w+' kg':'—'],['Estatura',P.height?P.height+' cm':'—'],['Tipo de sangre',P.blood||'—'],['Diagnóstico / estoma',P.dx||'—'],['Médico tratante',P.doctor||'—'],['Tel. emergencia',P.emergencyPhone||'—']];
+  const showIns=D.tot.insens>0;
+  const wFirst=D.weights[0],wLast=D.weights[D.weights.length-1];
+  const wDiff=D.weights.length>1?+(parseFloat(wLast.kg)-parseFloat(wFirst.kg)).toFixed(2):null;
+  const looseK=Object.entries(D.loose);
+
+  return`
+  <div class="card no-print">
+    <h3>📄 Resumen clínico para el médico</h3>
+    <div class=f>
+      ${fi('Desde','cl_from',D.from,'date','onchange="CL_FROM=this.value;render()"')}
+      ${fi('Hasta','cl_to',D.to,'date','onchange="CL_TO=this.value;render()"')}
+    </div>
+    ${D.capped?'<small style="color:var(--ap);display:block;margin-top:6px">El rango se limitó a 31 días para que la hoja siga siendo legible.</small>':''}
+    <div style="margin-top:10px"><label>Observaciones para el médico (opcional)</label>
+      <textarea placeholder="Ej. Dudas, cambios que notaste, preguntas para la consulta..." oninput="S.ui.clinNote=this.value;save();$('#clinNoteOut').textContent=this.value">${esc(S.ui.clinNote||'')}</textarea></div>
+    <div class=bar>
+      <button onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      <button class=s onclick="copyClin()">📋 Copiar texto</button>
+      <button class=s onclick="shareClin()">📤 Compartir</button>
+    </div>
+    <small style="color:var(--mu);display:block;margin-top:6px">Al imprimir, elige "Guardar como PDF" para obtener un archivo. La hoja sale limpia: sin botones ni menús.</small>
+  </div>
+
+  <div class=card><div class=doc-sheet>
+    <h2>Resumen clínico · Control de paciente</h2>
+    <div class=doc-small>Periodo: <b>${D.from}</b> al <b>${D.to}</b> · Generado el ${iso(new Date())} ${nowTime()}</div>
+    <div class=doc-meta style="margin-top:8px">
+      ${meta.map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')}
+      <div style="grid-column:1/-1"><span>Alergias a medicamentos</span><b style="color:#b00020">${esc(P.allergies||'No registradas')}</b></div>
+    </div>
+
+    <h3>💧 Balance hídrico por día</h3>
+    <div class=sc><table>
+      <tr><th>Día</th><th>Ingresos</th><th>Orina</th><th>Fístula</th><th>Estoma</th>${showIns?'<th>Insens.</th>':''}<th>Egresos</th><th>Balance</th></tr>
+      ${D.rows.map(({ds,b})=>`<tr><td>${dm(ds)}</td><td>${Math.round(b.ingestaLiquida)}</td><td>${Math.round(b.orina)}</td><td>${Math.round(b.fistula)}</td><td>${Math.round(b.estoma)}</td>${showIns?`<td>${Math.round(b.insens)}</td>`:''}<td>${Math.round(b.egresos)}</td><td><b>${b.balTotal>=0?'+':''}${Math.round(b.balTotal)}</b></td></tr>`).join('')}
+      <tr><td><b>Total</b></td><td><b>${Math.round(D.tot.ingestaLiquida)}</b></td><td><b>${Math.round(D.tot.orina)}</b></td><td><b>${Math.round(D.tot.fistula)}</b></td><td><b>${Math.round(D.tot.estoma)}</b></td>${showIns?`<td><b>${Math.round(D.tot.insens)}</b></td>`:''}<td><b>${Math.round(D.tot.egresos)}</b></td><td><b>${D.tot.balTotal>=0?'+':''}${Math.round(D.tot.balTotal)}</b></td></tr>
+    </table></div>
+    <div class=doc-small>Valores en mL. Ingresos = soluciones IV/NPT + vía oral${S.ui.countFoodFluid?' + líquidos de comida':''}. Egresos = orina + fístula + estoma${showIns?' + pérdidas insensibles estimadas':''}.</div>
+
+    <h3>⚖️ Peso</h3>
+    ${D.weights.length?`<div>${D.weights.map(r=>`<b>${dm(r.date)}</b>: ${r.kg} kg`).join(' · ')}</div>${wDiff!==null?`<div class=doc-small>Cambio en el periodo: ${wDiff>0?'+':''}${wDiff} kg</div>`:''}`:`<div class=doc-small>Sin pesos en el periodo.${w?' Último peso conocido: '+w+' kg.':''}</div>`}
+
+    <h3>🌡️ Signos vitales</h3>
+    ${D.vitals.length?`<div class=sc><table><tr><th>Fecha</th><th>Temp.</th><th>Presión</th><th>FC</th><th>SpO₂</th><th>Nota</th></tr>
+      ${D.vitals.map(v=>`<tr><td>${dm(v.date)} ${v.time}</td><td>${hasV(v.temp)?v.temp+' °C':'—'}</td><td>${hasV(v.sys)?v.sys+'/'+v.dia:'—'}</td><td>${hasV(v.hr)?v.hr:'—'}</td><td>${hasV(v.spo2)?v.spo2+' %':'—'}</td><td style="text-align:left">${esc(v.note||'')}</td></tr>`).join('')}
+    </table></div>`:'<div class=doc-small>Sin signos vitales en el periodo.</div>'}
+
+    <h3>💊 Medicamentos y tratamientos</h3>
+    ${D.aT.length?`<div class=sc><table><tr><th>Medicamento</th><th>Dosis · Vía</th><th>Frecuencia</th><th>Ciclo · Inicio</th><th>Avance</th><th>Última toma</th></tr>
+      ${D.aT.map(t=>{const{ev,freq}=trtLine(t);return`<tr><td><b>${esc(t.name)}</b>${t.status==='paused'?' (pausado)':''}</td><td style="text-align:left">${esc(t.dose||'—')} · ${esc(t.via)}</td><td style="text-align:left">${freq}</td><td style="text-align:left">Ciclo ${t.cycle||1} · ${t.startDate}</td><td style="text-align:left">${esc(ev.progress)}</td><td style="text-align:left">${ev.lastDose?fmtDTShort(ev.lastDose):'—'}</td></tr>`}).join('')}
+    </table></div>`:'<div class=doc-small>Sin tratamientos activos.</div>'}
+    ${D.fT.length?`<div style="margin-top:8px"><b style="font-size:13px">Tratamientos finalizados en el periodo</b>
+      <div class=sc><table><tr><th>Medicamento</th><th>Dosis · Vía</th><th>Ciclo</th><th>Inicio – Fin</th><th>Tomas</th></tr>
+      ${D.fT.map(t=>{const{ev}=trtLine(t);return`<tr><td><b>${esc(t.name)}</b></td><td style="text-align:left">${esc(t.dose||'—')} · ${esc(t.via)}</td><td style="text-align:left">${t.cycle||1}</td><td style="text-align:left">${t.startDate} – ${t.endDate||'—'}</td><td style="text-align:left">${ev.count}</td></tr>`}).join('')}
+      </table></div></div>`:''}
+    ${looseK.length?`<div class=doc-small style="margin-top:8px"><b>Tomas sueltas (sin tratamiento):</b> ${looseK.map(([k,c])=>`${esc(k)} ×${c}`).join(' · ')}</div>`:''}
+
+    <h3>📝 Observaciones</h3>
+    <div id=clinNoteOut class=doc-note>${esc(S.ui.clinNote||'')}</div>
+    <div class=doc-small style="margin-top:10px">Documento generado con Control Clínico v${VER}. Los valores marcados como aproximados (vía oral, comida) dependen de lo anotado por el cuidador.</div>
+  </div></div>`;
+}
+
+function clinText(D){
+  const P=S.profile,age=calcAge(P.dob),w=latestWeightKg();
+  const L=[];
+  L.push('RESUMEN CLÍNICO — '+(P.name||'Paciente'));
+  L.push(`Periodo: ${D.from} al ${D.to}`);
+  L.push([age&&'Edad: '+age,w&&'Peso: '+w+' kg',P.height&&'Estatura: '+P.height+' cm',P.blood&&'Sangre: '+P.blood].filter(Boolean).join(' · '));
+  if(P.dx)L.push('Dx / estoma: '+P.dx);
+  L.push('Alergias: '+(P.allergies||'no registradas'));
+  if(P.doctor)L.push('Médico: '+P.doctor);
+  L.push('','BALANCE HÍDRICO (mL)');
+  D.rows.forEach(({ds,b})=>L.push(`${dm(ds)}: ingresos ${Math.round(b.ingestaLiquida)} · egresos ${Math.round(b.egresos)} (orina ${Math.round(b.orina)}, fístula ${Math.round(b.fistula)}, estoma ${Math.round(b.estoma)}) · balance ${b.balTotal>=0?'+':''}${Math.round(b.balTotal)}`));
+  L.push(`TOTAL: ingresos ${Math.round(D.tot.ingestaLiquida)} · egresos ${Math.round(D.tot.egresos)} · balance ${D.tot.balTotal>=0?'+':''}${Math.round(D.tot.balTotal)}`);
+  if(D.weights.length)L.push('','PESO: '+D.weights.map(r=>`${dm(r.date)} ${r.kg} kg`).join(' · '));
+  if(D.vitals.length){L.push('','SIGNOS VITALES');D.vitals.forEach(v=>L.push(`${dm(v.date)} ${v.time}: ${vitalChips(v).join(' · ')}${v.note?' ('+v.note+')':''}`));}
+  L.push('','MEDICAMENTOS ACTIVOS');
+  if(D.aT.length)D.aT.forEach(t=>{const{ev,freq}=trtLine(t);L.push(`- ${t.name} ${t.dose||''} (${t.via}) ${freq} · Ciclo ${t.cycle||1} desde ${t.startDate} · ${ev.progress}${ev.lastDose?' · última toma '+fmtDTShort(ev.lastDose):''}${t.status==='paused'?' · PAUSADO':''}`)});
+  else L.push('- Ninguno');
+  if(D.fT.length){L.push('FINALIZADOS EN EL PERIODO');D.fT.forEach(t=>L.push(`- ${t.name} ${t.dose||''} · Ciclo ${t.cycle||1} · ${t.startDate} a ${t.endDate||'—'} · ${evalTrt(t).count} tomas`));}
+  const lk=Object.entries(D.loose);if(lk.length)L.push('Tomas sueltas: '+lk.map(([k,c])=>`${k} ×${c}`).join(' · '));
+  if((S.ui.clinNote||'').trim())L.push('','OBSERVACIONES',S.ui.clinNote.trim());
+  return L.join('\n');
+}
+function copyClin(){
+  const t=clinText(clinData());
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('📋 Texto copiado')}catch{alert('No se pudo copiar.')}a.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('📋 Texto copiado')).catch(fb);else fb();
+}
+function shareClin(){
+  const t=clinText(clinData());
+  if(navigator.share)navigator.share({title:'Resumen clínico',text:t}).catch(()=>{});
+  else copyClin();
+}
+
+function weightSection(){
+  const list=recs('peso').filter(r=>(parseFloat(r.kg)||0)>0);
+  const latest=list.length?parseFloat(list[0].kg):(parseFloat(S.profile.weight)||0);
+  const prev=list.length>1?parseFloat(list[1].kg):null;
+  const diff=(prev!==null&&latest>0)?+(latest-prev).toFixed(2):null;
+
+  let trendHtml='<small style="color:var(--mu)">Registra al menos 2 pesos para ver la variación (subió o bajó).</small>';
+  if(diff!==null){
+    if(diff>0)trendHtml=`<span class="chip pill-soon">⬆️ Subió +${diff} kg respecto al registro anterior (${list[1].date})</span>`;
+    else if(diff<0)trendHtml=`<span class="chip pill-urg">⬇️ Bajó ${diff} kg respecto al registro anterior (${list[1].date})</span>`;
+    else trendHtml=`<span class="chip">➖ Sin cambio (0 kg) respecto al registro anterior</span>`;
+  }
+
+  return`
+  <div class=card>
+    <h3>⚖️ Control y tendencia de peso</h3>
+    <div class=g>
+      ${kp('Peso actual',latest>0?latest+' kg':'Sin dato','pr')}
+      ${kp('Registro anterior',prev!==null?prev+' kg':'—')}
+      ${kp('Cambio reciente',diff!==null?(diff>0?'+':'')+diff+' kg':'—',diff>0?'ap':diff<0?'ga':'')}
+    </div>
+    <div style="margin-top:10px">${trendHtml}</div>
+  </div>
+
+  <div class=card>
+    <h3>➕ Registrar nuevo peso</h3>
+    <div class=f>
+      ${fi('Fecha','wp_d',iso(new Date()),'date')}
+      ${fi('Hora','wp_t',nowTime(),'time')}
+      ${fi('Peso (kg)','wp_kg',latest>0?latest:'','number','min=0.1 step=0.01 placeholder="Ej. 64.5"')}
+      ${fi('Nota (opcional)','wp_n','','text','placeholder="Ej. En ayunas, post-diálisis"')}
+    </div>
+    <div class=bar><button onclick=addWeightRec()>Guardar peso</button></div>
+  </div>
+
+  <div class=card>
+    <h3>📜 Historial de peso (${list.length})</h3>
+    ${list.length?list.map((r,i)=>{
+      const kg=parseFloat(r.kg)||0;
+      const older=list[i+1]?parseFloat(list[i+1].kg):null;
+      const dKg=older!==null?+(kg-older).toFixed(2):null;
+      const badge=dKg===null?'':dKg>0?`<span class="chip pill-soon">⬆️ +${dKg} kg</span>`:dKg<0?`<span class="chip pill-urg">⬇️ ${dKg} kg</span>`:`<span class="chip">➖ 0 kg</span>`;
+      return`<div class=row>
+        <div class=n style="background:${T.peso.c}">${list.length-i}</div>
+        <div><b>${kg} kg</b> ${badge}${r.note?`<br><small>📝 ${esc(r.note)}</small>`:''}<br><small>📅 ${r.date} · 🕒 ${r.time}</small></div>
+        <div>
+          <button class=del style="color:var(--pr)" onclick="editWeightRec('${r.id}')">✏️</button>
+          <button class=del onclick="delRec('${r.id}')">🗑️</button>
+        </div>
+      </div>`;
+    }).join(''):'<small style="color:var(--mu)">Aún no hay pesos registrados.</small>'}
+  </div>`;
+}
+
+function addWeightRec(){
+  const kg=parseFloat(q('wp_kg').value);
+  if(isNaN(kg)||kg<=0)return alert('Ingresa un peso válido en kg.');
+  const date=q('wp_d').value||iso(new Date());
+  const time=q('wp_t').value||nowTime();
+  const note=q('wp_n').value.trim();
+  S.records.push(migRec({id:crypto.randomUUID(),type:'peso',date,time,kg,note,created:Date.now(),updated:Date.now(),deleted:false}));
+  S.profile.weight=String(kg);
+  save();theme();render();toast(`⚖️ Peso ${kg} kg guardado`);
+}
+
+function editWeightRec(id){
+  const r=S.records.find(x=>x.id===id);if(!r)return;
+  ov(`<div class=card><h3>✏️ Editar peso</h3>
+    <div class=f>
+      ${fi('Fecha','ew_d',r.date,'date')}
+      ${fi('Hora','ew_t',r.time,'time')}
+      ${fi('Peso (kg)','ew_kg',r.kg,'number','min=0.1 step=0.01')}
+      ${fi('Nota','ew_n',r.note||'','text')}
+    </div>
+    <div class=bar>
+      <button onclick="saveWeightEdit('${id}')">Guardar</button>
+      <button class=s onclick="closeOv()">Cancelar</button>
+    </div>
+  </div>`);
+}
+function saveWeightEdit(id){
+  const kg=parseFloat(q('ew_kg').value);
+  if(isNaN(kg)||kg<=0)return alert('Peso inválido.');
+  Object.assign(S.records.find(x=>x.id===id),{date:q('ew_d').value,time:q('ew_t').value,kg,note:q('ew_n').value.trim(),updated:Date.now()});
+  const top=recs('peso')[0];
+  if(top)S.profile.weight=String(top.kg);
+  save();closeOv();theme();render();toast('✅ Peso actualizado');
+}
+
+function notesSection(){
+  const list=activeNotes();
+  return`
+  <div class=card>
+    <h3>📌 Notas y pendientes para el turno / médico</h3>
+    <div class=f>
+      ${fi('Nueva nota o pregunta','nt_txt','','text','placeholder="Ej. Preguntar por ajuste de dosis o drenaje"')}
+    </div>
+    <div class=bar><button onclick=addNoteItem()>Agregar nota</button></div>
+    <div style="margin-top:12px">
+      ${list.length?list.map(n=>`<div class=row style="grid-template-columns:26px 1fr auto">
+        <input type=checkbox style="width:auto" ${n.done?'checked':''} onchange="togNoteItem('${n.id}',this.checked)">
+        <div style="${n.done?'text-decoration:line-through;opacity:.65':''}"><b>${esc(n.text)}</b><br><small>📅 ${n.date}</small></div>
+        <button class=del onclick="delNoteItem('${n.id}')">🗑️</button>
+      </div>`).join(''):'<small style="color:var(--mu)">Sin notas guardadas.</small>'}
+    </div>
+  </div>`;
+}
+function addNoteItem(){
+  const txt=q('nt_txt').value.trim();
+  if(!txt)return;
+  S.notes.unshift({id:crypto.randomUUID(),text:txt,date:iso(new Date()),done:false,updated:Date.now(),deleted:false});
+  save();render();toast('📌 Nota guardada');
+}
+function togNoteItem(id,done){const n=S.notes.find(x=>x.id===id);if(n){n.done=done;n.updated=Date.now();save();render();}}
+function delNoteItem(id){const n=S.notes.find(x=>x.id===id);if(n){n.deleted=true;n.updated=Date.now();save();render();}}
+
+/* ---------- Pestaña Meds → Tratamientos (ciclos, semáforo, próxima dosis) ---------- */
+function trtView(){
+  const all=trts();
+  const nAct=all.filter(t=>t.status!=='finished').length,nFin=all.length-nAct;
+  const f=TRT_FILTER;
+  return`<div class=seg>
+    <button class="${f==='active'?'':'s'}" onclick="TRT_FILTER='active';render()">🟢 Activos (${nAct})</button>
+    <button class="${f==='finished'?'':'s'}" onclick="TRT_FILTER='finished';render()">🏁 Finalizados (${nFin})</button>
+  </div>
+  <div id=trtLive>${trtLive()}</div>
+  ${f==='active'?newTrtCard():''}`;
+}
+function fillTrtLive(){const b=$('#trtLive');if(b)b.innerHTML=trtLive()}
+
+function trtLive(){
+  const all=trts();
+  if(TRT_FILTER==='finished'){
+    const fin=all.filter(t=>t.status==='finished')
+      .sort((a,b)=>(b.endDate||b.startDate).localeCompare(a.endDate||a.startDate)||(b.cycle||1)-(a.cycle||1));
+    return`<div class=card><h3>🏁 Tratamientos finalizados (${fin.length})</h3>
+      <small style="color:var(--mu);display:block;margin-bottom:10px">Cada ciclo se conserva por separado. Si el medicamento se retoma después, usa <b>🔁 Nuevo ciclo</b>.</small>
+      ${fin.length?fin.map(trtCard).join(''):'<small style="color:var(--mu)">Aún no hay tratamientos finalizados. Aparecerán aquí solos cuando se cumplan sus dosis o días.</small>'}
+    </div>`;
+  }
+  const actv=all.filter(t=>t.status!=='finished')
+    .map(t=>({t,ev:evalTrt(t)}))
+    .sort((a,b)=>(a.ev.nextDue?a.ev.nextDue.getTime():9e15)-(b.ev.nextDue?b.ev.nextDue.getTime():9e15));
+  return planCard()+`<div class=card><h3>📋 Tratamientos activos (${actv.length})</h3>
+    <small style="color:var(--mu);display:block;margin-bottom:10px">Borde <b class=ok>verde</b>: a tiempo · <b class=ap>ámbar</b>: más de ${lateMin()} min de retraso · <b class=ga>rojo</b>: más de ${2*lateMin()} min.</small>
+    ${actv.length?actv.map(x=>trtCard(x.t)).join(''):'<small style="color:var(--mu)">No hay tratamientos activos. Crea uno abajo o al registrar un medicamento con frecuencia o duración.</small>'}
+  </div>`;
+}
+
+function planCard(){
+  const plan=getMedPlan();
+  const fmtDiff=min=>{
+    if(min<-60)return`⚠️ Atrasado ${fmtMin(-min)}`;
+    if(min<0)return`⚠️ Atrasado ${-min} min`;
+    if(min===0)return'🔔 ¡Toca ahora!';
+    if(min<60)return`⏳ En ${min} min`;
+    return`🕒 En ${Math.floor(min/60)}h ${min%60}m`;
+  };
+  return`<div class=card>
+    <h3>⏰ Próximas 24 horas</h3>
+    ${plan.length?plan.map(p=>{
+      const urg=p.diffMin<=15?'pill-urg':p.diffMin<=90?'pill-soon':'';
+      return`<div class=row style="grid-template-columns:34px 1fr auto">
+        <div class=n style="background:var(--pr)">💊</div>
+        <div><b>${esc(p.tr.name)}</b> <span class=chip>${esc(p.tr.dose)}</span>
+          <br><small><b>${fmtDTShort(p.due)}</b> · <span class="chip ${urg}">${fmtDiff(p.diffMin)}</span></small></div>
+        ${p.isFirst?`<div style="display:flex;flex-direction:column;gap:4px">
+          <button class=sbtn onclick="giveDose('${p.tr.id}',false)">✅ Dar ahora</button>
+          <button class="s sbtn" style="font-size:11px" onclick="giveDose('${p.tr.id}',true)">🕒 Otra hora</button></div>`:'<span></span>'}
+      </div>`;
+    }).join(''):'<small style="color:var(--mu)">No hay tomas programadas en las próximas 24 horas.</small>'}
+  </div>`;
+}
+
+function trtCard(tr){
+  const ev=evalTrt(tr),fin=tr.status==='finished',paused=tr.status==='paused';
+  const freq=tr.freqHours>0?`Cada ${tr.freqHours} h`:'Sin horario fijo';
+  const dur=tr.durationType==='doses'?`${tr.limit} dosis en total`:tr.durationType==='days'?`${tr.limit} días`:'Indeterminado';
+  const pill=ev.semClass==='sem-rojo'?'pill-urg':ev.semClass==='sem-ambar'?'pill-soon':ev.semClass==='sem-verde'?'pill-ok':'';
+  const bar=(tr.durationType!=='indefinite'&&ev.pct!==null)?`<div class=pbar><div style="width:${ev.pct}%"></div></div>`:'';
+  const prev=trts().filter(x=>x.id!==tr.id&&norm(x.name)===norm(tr.name)&&(x.cycle||1)<(tr.cycle||1)).length;
+  const id=tr.id;
+  const actions=fin
+    ?`<div class=bar>
+        <button class=sbtn onclick="newCycle('${id}')">🔁 Nuevo ciclo</button>
+        <button class="s sbtn" onclick="reopenTrt('${id}')">↩️ Reabrir</button>
+        <button class="s sbtn" onclick="editTrt('${id}')">✏️</button>
+        <button class="s sbtn" style="color:var(--ga)" onclick="delTrt('${id}')">🗑️</button>
+      </div>`
+    :`<div class=bar>
+        <button class=sbtn onclick="giveDose('${id}',false)">✅ Dar ahora</button>
+        <button class="s sbtn" onclick="giveDose('${id}',true)">🕒 Otra hora</button>
+      </div>
+      <div class=bar style="margin-top:6px">
+        <button class="s sbtn" onclick="togTrt('${id}')">${paused?'▶️ Reanudar':'⏸️ Pausar'}</button>
+        <button class="s sbtn" onclick="finishTrt('${id}')">🏁 Finalizar</button>
+        <button class="s sbtn" onclick="editTrt('${id}')">✏️</button>
+        <button class="s sbtn" style="color:var(--ga)" onclick="delTrt('${id}')">🗑️</button>
+      </div>`;
+  return`<div class="trt-card ${fin?'':ev.semClass}">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+      <div><b>💊 ${esc(tr.name)}</b>
+        <span class=chip>${esc(tr.dose||'—')}</span><span class=chip>${esc(tr.via)}</span><span class=chip>🔁 Ciclo ${tr.cycle||1}${prev?' · '+prev+' previo'+(prev>1?'s':''):''}</span></div>
+      <span class="chip ${pill}" style="white-space:nowrap">${esc(ev.semLabel)}</span>
+    </div>
+    <small style="color:var(--mu)">${freq} · ${dur} · Inicio ${tr.startDate} ${tr.startTime||''}${fin?` · Fin ${tr.endDate||'—'}`:''}</small>
+    <div style="margin-top:6px"><b>${esc(ev.progress)}</b></div>${bar}
+    ${(!fin&&ev.nextDue)?`<small>⏭️ Siguiente dosis: <b>${fmtDTShort(ev.nextDue)}</b></small><br>`:''}
+    <small>${ev.lastDose?'Última toma: '+fmtDTShort(ev.lastDose):'Sin tomas registradas aún'}</small>
+    ${tr.note?`<br><small>📝 ${esc(tr.note)}</small>`:''}
+    ${actions}
+  </div>`;
+}
+
+/* ---------- Campos reutilizables: frecuencia y duración ---------- */
+function fqChange(p,el){q(p+'_fqw').classList.toggle('hid',el.value!=='custom')}
+function freqFields(p,fh){
+  const std=['4','6','8','12','24'];
+  const sel=fh>0?(std.includes(String(fh))?String(fh):'custom'):'';
+  return fs('Frecuencia',p+'_fq',OPT_FREQ,sel,`onchange="fqChange('${p}',this)"`)+
+    `<div id=${p}_fqw class="${sel==='custom'?'':'hid'}">${fi('Cada cuántas horas',p+'_fqc',sel==='custom'?fh:8,'number','min=1 max=168')}</div>`;
+}
+function durFields(p,dv,lim){
+  const lbl=dv==='days'?'Número de días':'Número total de dosis';
+  return`<div style="grid-column:1/-1"><label>Duración del tratamiento</label>
+    <input type=hidden id=${p}_dv value="${dv}">
+    <div class=seg style="margin-bottom:8px">${[['indefinite','♾️ Indeterminado'],['doses','💉 Por dosis'],['days','📅 Por días']].map(([k,l])=>`<button type=button data-d="${k}" class="${dv===k?'':'s'}" onclick="setDur('${p}','${k}')">${l}</button>`).join('')}</div>
+    <div id=${p}_dlw class="${dv==='indefinite'?'hid':''}" style="max-width:240px"><label id=${p}_dll>${lbl}</label><input id=${p}_dl type=number min=1 step=1 value="${lim||''}" placeholder="Ej. ${dv==='days'?7:21}"></div>
+    <small style="color:var(--mu)">Indeterminado = continuo. Al cumplirse el total pasa solo a <b>Finalizados</b>.</small>
+  </div>`;
+}
+function setDur(p,k){
+  const hv=q(p+'_dv');hv.value=k;
+  hv.parentNode.querySelectorAll('button[data-d]').forEach(b=>b.className=b.dataset.d===k?'':'s');
+  q(p+'_dlw').classList.toggle('hid',k==='indefinite');
+  q(p+'_dll').textContent=k==='days'?'Número de días':'Número total de dosis';
+  q(p+'_dl').placeholder='Ej. '+(k==='days'?7:21);
+}
+
+function trtFields(p,t){
+  t=t||{};
+  return`<div class=f>
+    ${fi('Medicamento',p+'_n',t.name||'','text','list=cl placeholder="Ej. Amoxicilina"')}
+    ${fi('Dosis / Cantidad',p+'_dose',t.dose||'','text','placeholder="Ej. 500 mg, 1 tab"')}
+    ${fs('Vía',p+'_via',OPT_VIA,t.via||'Oral')}
+    ${freqFields(p,t.freqHours||0)}
+    ${durFields(p,t.durationType||'indefinite',t.limit)}
+    ${fi('Fecha de inicio',p+'_d',t.startDate||iso(new Date()),'date')}
+    ${fi('Hora de inicio / 1ª toma',p+'_t',t.startTime||nowTime(),'time')}
+    ${fi('Nota (opcional)',p+'_note',t.note||'','text')}
+  </div>`;
+}
+function readTrt(p){
+  const g=i=>(q(i)||{}).value||'';
+  const name=g(p+'_n').trim();
+  if(!name){alert('Escribe el nombre del medicamento.');return null;}
+  const fv=g(p+'_fq'),freq=fv==='custom'?(+g(p+'_fqc')||0):(+fv||0);
+  const dt=g(p+'_dv')||'indefinite';
+  let lim=parseInt(g(p+'_dl'),10)||0;
+  if(dt!=='indefinite'&&lim<=0){alert(dt==='doses'?'Indica el número total de dosis.':'Indica la cantidad de días.');return null;}
+  return{name,dose:g(p+'_dose').trim(),via:g(p+'_via')||'Oral',freqHours:freq,durationType:dt,limit:dt==='indefinite'?null:lim,
+    startDate:g(p+'_d')||iso(new Date()),startTime:g(p+'_t')||nowTime(),note:g(p+'_note').trim()};
+}
+
+function newTrtCard(){
+  return`<div class=card><h3>➕ Nuevo tratamiento</h3>
+    <small style="color:var(--mu);display:block;margin-bottom:8px">Un tratamiento es un ciclo de un medicamento. Si termina y lo retomas después, se crea otro ciclo y el historial de cada uno se conserva.</small>
+    ${trtFields('nt')}
+    <div class=bar><button onclick="addTrt()">Guardar tratamiento</button></div>
+  </div>`;
+}
+
+function addTrt(){
+  const o=readTrt('nt');if(!o)return;
+  const dup=trts().find(t=>t.status!=='finished'&&norm(t.name)===norm(o.name));
+  if(dup)return alert(`Ya hay un tratamiento activo de ${dup.name} (ciclo ${dup.cycle||1}). Finalízalo o edítalo primero, así cada ciclo queda separado.`);
+  const cycle=nextCycleNumber(o.name);
+  S.treatments.push(normTrt({id:crypto.randomUUID(),...o,cycle,status:'active',created:Date.now(),updated:Date.now()}));
+  save();cl();render();toast(`📋 Tratamiento creado (ciclo ${cycle})`);
+}
+
+function editTrt(id){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  ov(`<div class=card><h3>✏️ Editar tratamiento</h3>${trtFields('et',tr)}
+    <div class=bar><button onclick="saveTrtEdit('${id}')">Guardar cambios</button><button class=s onclick="closeOv()">Cancelar</button></div></div>`);
+}
+function saveTrtEdit(id){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  const o=readTrt('et');if(!o)return;
+  Object.assign(tr,o,{updated:Date.now()});
+  save();cl();closeOv();render();toast('✅ Tratamiento actualizado');
+}
+function finishTrt(id){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  if(!confirm(`¿Marcar "${tr.name}" como finalizado?`))return;
+  tr.status='finished';tr.endDate=iso(new Date());tr.updated=Date.now();
+  save();render();toast('🏁 Tratamiento finalizado');
+}
+function reopenTrt(id){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  if(trts().some(x=>x.id!==id&&x.status!=='finished'&&norm(x.name)===norm(tr.name)))
+    return alert('Ya hay otro tratamiento activo de este medicamento. Finalízalo antes de reabrir este.');
+  const was=tr.status;tr.status='active';
+  if(evalTrt(tr).complete){
+    tr.status=was;
+    return alert('Este tratamiento aún cumple su límite de dosis o días. Edítalo para ampliar la duración y luego reábrelo, o usa "Nuevo ciclo".');
+  }
+  tr.endDate='';tr.resumeAt=Date.now();tr.updated=Date.now();
+  save();render();toast('↩️ Tratamiento reabierto');
+}
+function togTrt(id){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  if(tr.status==='paused'){tr.status='active';tr.resumeAt=Date.now();}
+  else tr.status='paused';
+  tr.updated=Date.now();save();render();
+}
+function delTrt(id){
+  const tr=S.treatments.find(x=>x.id===id);if(!tr)return;
+  if(!confirm(`¿Eliminar el tratamiento de ${tr.name} (ciclo ${tr.cycle||1})? Las tomas ya registradas se conservan en el historial.`))return;
+  tr.deleted=true;tr.updated=Date.now();save();cl();render();
+}
+function newCycle(id){
+  const src=S.treatments.find(x=>x.id===id);if(!src)return;
+  const n=nextCycleNumber(src.name);
+  ov(`<div class=card><h3>🔁 Nuevo ciclo ${n} de ${esc(src.name)}</h3>
+    <small style="color:var(--mu)">Se crea un tratamiento nuevo con contador en cero. Ajusta lo que cambie (dosis, duración, fecha de inicio).</small>
+    ${trtFields('et',{...src,startDate:iso(new Date()),startTime:nowTime(),note:''})}
+    <div class=bar><button onclick="saveNewCycle('${id}')">Iniciar ciclo ${n}</button><button class=s onclick="closeOv()">Cancelar</button></div></div>`);
+}
+function saveNewCycle(id){
+  const o=readTrt('et');if(!o)return;
+  if(trts().some(t=>t.status!=='finished'&&norm(t.name)===norm(o.name)))
+    return alert('Ya hay un tratamiento activo de este medicamento. Finalízalo primero.');
+  const cycle=nextCycleNumber(o.name);
+  S.treatments.push(normTrt({id:crypto.randomUUID(),...o,cycle,status:'active',created:Date.now(),updated:Date.now()}));
+  save();cl();closeOv();TRT_FILTER='active';render();toast(`🔁 Ciclo ${cycle} iniciado`);
+}
+
+/* ---------- Formularios de Registro ---------- */
+function form(t,r={}){
+  const dt=r.date||iso(new Date()),tm=r.time||nowTime();
+  let h='<div class=f>';
+  h+=fi('Día / Fecha','fd',dt,'date')+fi('Hora','ft',tm,'time');
+
+  if(t==='orina'){
+    h+=fi('Cantidad (mL)','fml',r.ml??'','number','min=0 step=any placeholder="Ej. 350"');
+    h+=fs('Aspecto / Color (opcional)','fasp',OPT_ORINA,r.aspect||OPT_ORINA[0]);
+  }else if(t==='estoma'){
+    h+=fi('Cantidad (mL o g)','fml',r.ml??'','number','min=0 step=any placeholder="Ej. 250"');
+    h+=fs('Consistencia','fasp',OPT_ESTOMA,r.aspect||OPT_ESTOMA[0]);
+  }else if(t==='fistula'){
+    h+=fi('Cantidad (mL)','fml',r.ml??'','number','min=0 step=any placeholder="Ej. 120"');
+    h+=fs('Aspecto visual (opcional)','fasp',[['','— Sin especificar —'],...OPT_FISTULA],r.aspect||'');
+  }else if(t==='oral'){
+    h+=fi('Bebida o líquido','fname',r.name||'','text','placeholder="Ej. Agua, Suero, Té"');
+    h+=fi('Cantidad aprox. (mL)','fml',r.ml??'','number','min=0 step=any placeholder="Ej. 200"');
+  }else if(t==='comida'){
+    h+=fs('Tipo de alimento','fasp',OPT_COMIDA,r.aspect||OPT_COMIDA[0]);
+    h+=fi('Descripción / Platillo','fname',r.name||'','text','placeholder="Ej. Caldo de pollo, puré"');
+    h+=fi('Porción aprox.','fpor',r.portion||'','text','placeholder="Ej. 1 plato, 1/2 taza"');
+    h+=fi('Líquido aprox. en comida (mL, opc.)','fml',r.ml??'','number','min=0 step=any placeholder="0 si no aplica"');
+  }else if(t==='med'){
+    h+=fi('Nombre del medicamento','fname',r.name||'','text','list=cl placeholder="Ej. Paracetamol"');
+    h+=fi('Dosis / Cantidad','fdose',r.dose||'','text','placeholder="Ej. 500 mg, 1 tab, 5 mL"');
+    h+=fs('Vía','fvia',OPT_VIA,r.via||OPT_VIA[0]);
+    if(!r.id){
+      h+=`<small style="grid-column:1/-1;color:var(--mu)">📋 <b>Tratamiento (opcional).</b> Si lo repites cada cierto tiempo o tiene duración, se crea un tratamiento con su propio avance.</small>`;
+      h+=freqFields('mf',0)+durFields('mf','indefinite',null);
+    }
+  }else if(t==='solucion'){
+    h+=fs('Tipo de solución','fname',OPT_SOL,r.name||OPT_SOL[0]);
+    h+=fi('Cantidad total (mL)','fml',r.ml??'','number','min=0 step=any placeholder="Ej. 1000"');
+    h+=fi('Día fin aprox. (opcional)','fed',r.endDate||'','date');
+    h+=fi('Hora fin aprox. (opcional)','fet',r.endTime||'','time');
+  }
+  h+=fi('Nota u observación (opcional)','fnote',r.note||'','text','placeholder="Comentarios adicionales"');
+  h+='</div>';
+  return h;
+}
+
+const formCard=t=>`<div class=card><h3>${T[t].i} Registrar ${T[t].s}</h3>${form(t)}<div class=bar><button onclick="submit('${t}')">Guardar registro</button></div></div>`;
+
+function submit(t,id){
+  const g=i=>(q(i)||{}).value||'';
+  const o={date:g('fd'),time:g('ft'),note:g('fnote').trim()};
+  if(!o.date)return alert('Selecciona la fecha.');
+
+  if(['orina','estoma','fistula','oral','solucion'].includes(t)){
+    o.ml=parseFloat(g('fml'));
+    if(isNaN(o.ml)||o.ml<=0)return alert('Ingresa una cantidad válida en mL mayor a 0.');
+  }
+  if(t==='comida'){
+    o.aspect=g('fasp');
+    o.name=g('fname').trim()||o.aspect;
+    o.portion=g('fpor').trim();
+    o.ml=parseFloat(g('fml'))||0;
+  }
+  if(['orina','estoma','fistula'].includes(t))o.aspect=g('fasp');
+  if(t==='oral')o.name=g('fname').trim()||'Líquido vía oral';
+  if(t==='med'){
+    o.name=g('fname').trim();
+    o.dose=g('fdose').trim();
+    o.via=g('fvia');
+    if(!o.name)return alert('Escribe el nombre del medicamento.');
+
+    if(!id){
+      const fq=g('mf_fq'),freq=fq==='custom'?(+g('mf_fqc')||0):(+fq||0);
+      const dt=g('mf_dv')||'indefinite',lim=parseInt(g('mf_dl'),10)||0;
+      if(dt!=='indefinite'&&lim<=0)return alert(dt==='doses'?'Indica el número total de dosis.':'Indica la cantidad de días.');
+      const existing=trts().find(x=>x.status!=='finished'&&norm(x.name)===norm(o.name));
+      if(existing){
+        o.treatmentId=existing.id;
+        if(freq>0)existing.freqHours=freq;
+        if(dt!=='indefinite'){existing.durationType=dt;existing.limit=lim;}
+        if((freq>0||dt!=='indefinite')&&o.dose)existing.dose=o.dose;
+        if(freq>0||dt!=='indefinite')existing.updated=Date.now();
+      }else if(freq>0||dt!=='indefinite'){
+        const nid=crypto.randomUUID();
+        S.treatments.push(normTrt({id:nid,name:o.name,dose:o.dose||'1 dosis',via:o.via,freqHours:freq,durationType:dt,limit:dt==='indefinite'?null:lim,
+          cycle:nextCycleNumber(o.name),startDate:o.date,startTime:o.time,status:'active',created:Date.now(),updated:Date.now()}));
+        o.treatmentId=nid;
+      }
+    }
+  }
+  if(t==='solucion'){
+    o.name=g('fname');
+    o.endDate=g('fed');
+    o.endTime=g('fet');
+  }
+
+  if(id){
+    Object.assign(S.records.find(x=>x.id===id),o,{updated:Date.now()});
+  }else{
+    S.records.push(migRec({id:crypto.randomUUID(),type:t,...o,created:Date.now(),updated:Date.now(),deleted:false}));
+  }
+  save();cl();closeOv();render();
+  refreshTrts(true);
+  toast(o.treatmentId?'✅ Guardado y vinculado al tratamiento':'✅ Guardado');
+}
+
+function edit(id){
+  const r=S.records.find(x=>x.id===id);if(!r)return;
+  ov(`<div class=card><h3>✏️ Editar ${T[r.type].s}</h3>${form(r.type,r)}<div class=bar><button onclick="submit('${r.type}','${id}')">Guardar cambios</button><button class=s onclick="closeOv()">Cancelar</button></div></div>`);
+}
+
+function delRec(id){
+  if(!S.ui.noconf&&!confirm('¿Eliminar este registro?'))return;
+  const r=S.records.find(x=>x.id===id);
+  if(r){r.deleted=true;r.updated=Date.now();save();render();toast('🗑️ Eliminado');}
+}
+
+/* ---------- Listado y Filtros ---------- */
+function listBox(t){
+  const f=F[t];
+  return`<div class=card><h3>${T[t].i} Historial de ${T[t].l}</h3>
+  <div class=bar style="margin-top:0">
+    <button class=s onclick="showF[LT]=!showF[LT];render()">📅 Filtrar por fechas</button>
+    <button class=s onclick="F[LT].dir=F[LT].dir==='asc'?'desc':'asc';list()">${f.dir==='asc'?'⬆️ Más antiguos':'⬇️ Más recientes'}</button>
+  </div>
+  <div class="f ${showF[t]?'':'hid'}" style="margin-top:10px">
+    ${fi('Desde','ffrom',f.from,'date','onchange="F[LT].from=this.value;list()"')}
+    ${fi('Hasta','fto',f.to,'date','onchange="F[LT].to=this.value;list()"')}
+    ${t==='med'?fi('Buscar medicamento','fq',f.q,'text','oninput="F[LT].q=this.value;list()"'):''}
+  </div>
+  <div id=ls style="margin-top:12px"></div></div>`;
+}
+
+function calcDurationText(r){
+  if(!r.endDate&&!r.endTime)return'';
+  const ed=r.endDate||r.date,et=r.endTime||r.time;
+  let txt=`Fin: ${ed===r.date?'':ed+' '}${et}`;
+  if(r.time&&et){
+    const d1=new Date(r.date+'T'+r.time),d2=new Date(ed+'T'+et);
+    const hrs=(d2-d1)/36e5;
+    if(hrs>0)txt+=` (${hrs.toFixed(1)} h · ~${Math.round(r.ml/hrs)} mL/h)`;
+  }
+  return txt;
+}
+
+function list(){
+  const t=LT,ls=$('#ls');if(!t||!ls)return;
+  const f=F[t],x=T[t],qq=norm(f.q);
+  let a=recs(t).filter(r=>(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)&&(!qq||norm(r.name).includes(qq)||norm(r.note).includes(qq)));
+  if(f.dir==='asc')a.reverse();
+  const totMl=a.reduce((s,r)=>s+(parseFloat(r.ml)||0),0);
+  const ch=s=>s?`<span class=chip>${esc(s)}</span>`:'';
+
+  ls.innerHTML=`<small style="color:var(--mu)">${a.length} registro(s)${totMl>0?' · Total: <b>'+fmtMl(totMl)+'</b>':''}</small><div style="margin-top:8px">`+
+  (a.map((r,idx)=>{
+    const title=['med','solucion','oral','comida'].includes(t)?r.name:fmtMl(r.ml);
+    const rightVal=t==='med'?(r.dose||'—'):t==='comida'?(r.portion||(r.ml>0?fmtMl(r.ml):'Registrado')):fmtMl(r.ml);
+    let sub=`📅 ${r.date}${r.time?' · 🕒 '+r.time:''}`;
+    if(r.aspect)sub+=ch(r.aspect);
+    if(r.via)sub+=ch(r.via);
+    if(r.treatmentId){const trr=S.treatments.find(x=>x.id===r.treatmentId);if(trr)sub+=ch('📋 Ciclo '+(trr.cycle||1));}
+    if(t==='comida'&&r.ml>0)sub+=ch('💧 ~'+fmtMl(r.ml));
+    if(t==='solucion'){const dur=calcDurationText(r);if(dur)sub+=ch('⏱️ '+dur);}
+    return`<div class=row>
+      <div class=n style="background:${x.c}">${a.length-idx}</div>
+      <div><b>${esc(title)}</b>${r.note?`<br><small>📝 ${esc(r.note)}</small>`:''}<br><small>${sub}</small></div>
+      <div style="text-align:right"><b style="color:${x.c}">${esc(rightVal)}</b><br>
+        <button class=del style="color:var(--pr)" onclick="edit('${r.id}')">✏️</button>
+        <button class=del onclick="delRec('${r.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('')||'<small>Sin registros en este periodo.</small>')+'</div>';
+}
+
+/* ---------- Simulador de Goteo / Venoclisis ---------- */
+function dripSim(){
+  return`<div class=card>
+    <h3>🧮 Calculadora de Goteo (Soluciones / NPT)</h3>
+    <small style="color:var(--mu)">Calcula cuántas gotas debes contar en 15 o 30 segundos para pasar la solución en el tiempo indicado.</small>
+    <div class=f style="margin-top:10px">
+      ${fi('Volumen de solución (mL)','svol','1000','number','min=1 step=any oninput=runDrip()')}
+      ${fi('Tiempo a pasar (horas)','shrs','12','number','min=0.1 step=any oninput=runDrip()')}
+      ${fs('Equipo de venoclisis (gotas/mL)','sfac',[['20','Normogotero (20 gotas/mL)'],['15','Macrogotero (15 gotas/mL)'],['10','Macrogotero (10 gotas/mL)'],['60','Microgotero (60 gotas/mL)'],['custom','Otro valor...']],'20','onchange="q(\'scustw\').classList.toggle(\'hid\',this.value!==\'custom\');runDrip()"')}
+      <div id=scustw class=hid>${fi('Gotas por mL del equipo','scust','20','number','min=1 oninput=runDrip()')}</div>
+    </div>
+    <div id=dripOut style="margin-top:12px"></div>
+  </div>
+  <div class=card>
+    <h3>⏱️ Verificar goteo actual</h3>
+    <small style="color:var(--mu)">Si ya está pasando la solución, cuenta las gotas y verifica a qué velocidad va.</small>
+    <div class=f style="margin-top:10px">
+      ${fi('Gotas contadas','cg','10','number','min=1 oninput=runCheck()')}
+      ${fs('Tiempo que contaste','ct',[['15','En 15 segundos'],['30','En 30 segundos'],['60','En 1 minuto']],'15','onchange=runCheck()')}
+      ${fs('Equipo de venoclisis','cfac',[['20','Normogotero (20 gotas/mL)'],['15','Macrogotero (15 gotas/mL)'],['10','Macrogotero (10 gotas/mL)'],['60','Microgotero (60 gotas/mL)']],'20','onchange=runCheck()')}
+      ${fi('mL que quedan en la bolsa (opcional)','crem','500','number','min=0 oninput=runCheck()')}
+    </div>
+    <div id=checkOut style="margin-top:12px"></div>
+  </div>`;
+}
+
+function runDrip(){
+  const out=$('#dripOut');if(!out)return;
+  const vol=+q('svol').value||0,hrs=+q('shrs').value||0;
+  const fac=q('sfac').value==='custom'?(+q('scust').value||20):(+q('sfac').value||20);
+  if(vol<=0||hrs<=0){out.innerHTML='';return;}
+  const mlH=vol/hrs,gttMin=(vol*fac)/(hrs*60);
+  out.innerHTML=`<div class=g>
+    ${kp('Velocidad',mlH.toFixed(1)+' mL/h','pr')}
+    ${kp('Gotas por minuto',Math.round(gttMin)+' gotas/min')}
+    ${kp('En 30 segundos',(gttMin/2).toFixed(1)+' gotas','in')}
+    ${kp('En 15 segundos',(gttMin/4).toFixed(1)+' gotas','ap')}
+  </div>`;
+}
+
+function runCheck(){
+  const out=$('#checkOut');if(!out)return;
+  const g=+q('cg').value||0,sec=+q('ct').value||15,fac=+q('cfac').value||20,rem=+q('crem').value||0;
+  if(g<=0){out.innerHTML='';return;}
+  const gttMin=g*(60/sec),mlH=(gttMin*60)/fac;
+  out.innerHTML=`<div class=g>
+    ${kp('Está pasando a',mlH.toFixed(1)+' mL/h','pr')}
+    ${kp('Ritmo actual',Math.round(gttMin)+' gotas/min')}
+    ${kp('Se terminará en',rem>0&&mlH>0?(rem/mlH).toFixed(1)+' horas':'—','ap')}
+  </div>`;
+}
+
+/* ---------- Pantalla de Inicio y Registros Rápidos Personalizables ---------- */
+function triggerQuickBtn(btnId){
+  const qb=(S.ui.quickButtons||[]).find(x=>x.id===btnId);
+  if(!qb)return;
+  if(qb.ml!==null&&qb.ml!==undefined&&+qb.ml>0&&['orina','estoma','fistula','oral','comida','solucion'].includes(qb.type)){
+    const ml=+qb.ml;
+    const defaultName=qb.defaultName||(qb.type==='oral'?'Agua':'');
+    S.records.push(migRec({
+      id:crypto.randomUUID(),
+      type:qb.type,
+      date:iso(new Date()),
+      time:nowTime(),
+      ml,
+      name:defaultName,
+      note:'Registro rápido ('+qb.label+')',
+      created:Date.now(),
+      updated:Date.now(),
+      deleted:false
+    }));
+    save();render();toast(`✅ +${ml} mL (${defaultName||qb.label}) registrados`);
+    return;
+  }
+  const t=qb.type;
+  if(t==='orina')go('orina');
+  else if(['estoma','fistula','comida','oral'].includes(t)){SUB.gastos=t;go('gastos');}
+  else if(['solucion','med','plan'].includes(t)){SUB.meds=t;go('meds');}
+  else if(t==='peso'){MAS_SUB='peso';go('mas',true);}
+  else if(t==='vitales'){MAS_SUB='vitales';go('mas',true);}
+}
+
+function home(){
+  const td=iso(new Date()),b=calcBalance(td,td);
+  const hc=S.ui.homeCards||{};
+  const plan=getMedPlan();
+  const nextMeds=plan.slice(0,4);
+  const lastMeds=recs('med').slice(0,3);
+  const lastSols=recs('solucion').slice(0,2);
+  const balColor=b.balTotal>=0?'#a8ffea':'#ffd6d6';
+  const qBtns=S.ui.quickButtons||DEF_QUICK;
+
+  $('#m').innerHTML=`
+  <div class=card style="background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <small style="opacity:.92">Balance hídrico de hoy (referencia)</small>
+      <span style="background:#ffffff28;padding:3px 10px;border-radius:14px;font-size:11px">Meta: ${S.ui.targetBal>=0?'+':''}${S.ui.targetBal} mL</span>
+    </div>
+    <div style="font-size:32px;font-weight:800;margin:6px 0;color:${balColor}">${b.balTotal>=0?'+':''}${fmtMl(b.balTotal)}</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;opacity:.95">
+      <span>🩺 Soluciones${S.ui.prorateInfusion?' (tramo hoy)':''}: <b>${fmtMl(b.sol)}</b></span>
+      <span>🥤 Oral: <b>${fmtMl(b.oral)}</b></span>
+      <span>📤 Gastos: <b>${fmtMl(b.egresos)}</b></span>
+    </div>
+    <div style="margin-top:10px;padding:8px 12px;border-radius:14px;background:#00000024;font-size:13px">
+      ${b.faltanteOral>0
+        ?`🥤 Faltan aprox. <b>${fmtMl(b.faltanteOral)}</b> por cubrir con bebidas/caldos hoy.`
+        :`✅ Líquidos medidos cubiertos respecto a la meta diaria.`}
+    </div>
+  </div>
+
+  ${hc.meds24!==0?`<div class=card>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <h3 style="margin:0">⏰ Próximos medicamentos (24h)</h3>
+      <button class=s style="padding:4px 10px;font-size:12px" onclick="SUB.meds='plan';go('meds')">Ver todos (${plan.length})</button>
+    </div>
+    ${nextMeds.length?nextMeds.map(p=>{
+      const urg=p.diffMin<=15?'pill-urg':p.diffMin<=90?'pill-soon':'';
+      const lbl=p.diffMin<0?`Atrasado ${Math.abs(p.diffMin)}m`:p.diffMin<60?`En ${p.diffMin}m`:`En ${Math.floor(p.diffMin/60)}h ${p.diffMin%60}m`;
+      return`<div class=row style="grid-template-columns:30px 1fr auto">
+        <div class=n style="background:var(--pr)">💊</div>
+        <div><b>${esc(p.tr.name)}</b> <small>(${esc(p.tr.dose)})</small><br><small>${fmtDTShort(p.due)} · <span class="chip ${urg}">${lbl}</span></small></div>
+        <button style="padding:6px 10px;font-size:12px" onclick="giveDose('${p.tr.id}',false)">✅ Dar</button>
+      </div>`;
+    }).join(''):'<small style="color:var(--mu)">Sin recordatorios programados. Puedes agregarlos en <b>Meds y Sol. → Tratamientos</b>.</small>'}
+  </div>`:''}
+
+  ${hc.quick!==0?`<div class=card>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <h3 style="margin:0">⚡ Registro rápido</h3>
+      <button class=s style="padding:4px 10px;font-size:11.5px" onclick="CFG='rapidos';profile()">✏️ Configurar</button>
+    </div>
+    <div class=g style="grid-template-columns:repeat(auto-fit,minmax(95px,1fr))">
+      ${qBtns.map(qb=>`<button class="s qbtn" onclick="triggerQuickBtn('${qb.id}')"><span style="font-size:20px">${esc(qb.icon||'⚡')}</span>${esc(qb.label)}</button>`).join('')}
+    </div>
+  </div>`:''}
+
+  ${hc.breakdown!==0?`<div class=card>
+    <h3>📊 Desglose de hoy</h3>
+    <div class=g>
+      ${kp('Orina',fmtMl(b.orina),'ap')}
+      ${kp('Fístula',fmtMl(b.fistula),'ga')}
+      ${kp('Estoma',fmtMl(b.estoma),'ga')}
+      ${b.insens>0?kp('Pérd. insensible hoy',fmtMl(b.insens)):''}
+      ${kp('Soluciones IV / NPT',fmtMl(b.sol),'pr')}
+      ${kp('Ingesta oral',fmtMl(b.oral),'in')}
+      ${kp('Comidas anotadas',b.comidasCount+(b.comidaMl>0?' (~'+fmtMl(b.comidaMl)+')':''))}
+    </div>
+  </div>`:''}
+
+  ${hc.recent!==0?`<div class=card>
+    <h3>💊 Últimas aplicaciones</h3>
+    ${[...lastSols,...lastMeds].length
+      ?[...lastSols,...lastMeds].map(r=>`<div class=row style="grid-template-columns:30px 1fr auto">
+          <div class=n style="background:${T[r.type].c}">${T[r.type].i}</div>
+          <div><b>${esc(r.name)}</b><br><small>${r.date} · ${r.time}${r.dose?' · '+esc(r.dose):''}</small></div>
+          <b>${r.type==='med'?esc(r.dose||''):fmtMl(r.ml)}</b>
+        </div>`).join('')
+      :'<small style="color:var(--mu)">Aún no hay medicamentos ni soluciones registradas.</small>'}
+  </div>`:''}`;
+}
+
+/* ---------- Resumen Analítico (Diario selector, Semanal y Mensual sin sesgo + Meds + Proyecciones) ---------- */
+function shiftResDate(delta){
+  const d=new Date(RES_DATE+'T00:00');
+  d.setDate(d.getDate()+delta);
+  RES_DATE=iso(d);
+  render();
+}
+
+function resumen(){
+  const R=getRanges();
+  const [from,to,label]=R[RES_PERIOD];
+  const b=calcBalance(from,to);
+  const ms=medStatsInRange(from,to);
+
+  const days=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const ds=iso(d),db=calcBalance(ds,ds);
+    days.push({l:ds.slice(8)+'/'+ds.slice(5,7),ing:db.ingestaLiquida,egr:db.egresos});
+  }
+  const mx=Math.max(100,...days.map(x=>Math.max(x.ing,x.egr)));
+
+  const avgEgr=b.egresos/b.elapsedDays;
+  const avgIng=b.ingestaLiquida/b.elapsedDays;
+  const avgBal=b.balTotal/b.elapsedDays;
+  const projEgr=avgEgr*b.totalPeriodDays;
+  const projIng=avgIng*b.totalPeriodDays;
+  const projBal=avgBal*b.totalPeriodDays;
+
+  $('#m').innerHTML=`
+  <div class=seg>
+    <button class="${RES_PERIOD==='dia'?'':'s'}" onclick="RES_PERIOD='dia';render()">📅 Diario</button>
+    <button class="${RES_PERIOD==='semana'?'':'s'}" onclick="RES_PERIOD='semana';render()">📆 Semanal</button>
+    <button class="${RES_PERIOD==='mes'?'':'s'}" onclick="RES_PERIOD='mes';render()">🗓️ Mensual</button>
+  </div>
+
+  ${RES_PERIOD==='dia'?`<div class=card style="padding:10px 14px">
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class=s style="padding:8px 12px" onclick="shiftResDate(-1)">◀ Ayer</button>
+      <input type=date value="${RES_DATE}" onchange="RES_DATE=this.value;render()" style="flex:1;text-align:center">
+      <button class=s style="padding:8px 12px" onclick="shiftResDate(1)">Sig ▶</button>
+      ${RES_DATE!==iso(new Date())?`<button style="padding:8px 12px" onclick="RES_DATE=iso(new Date());render()">Hoy</button>`:''}
+    </div>
+  </div>`:''}
+
+  <div class=card>
+    <h3>📋 Resumen: ${label}</h3>
+    ${RES_PERIOD!=='dia'?`<small style="color:var(--mu);display:block;margin-bottom:8px">Calculado sobre <b>${b.elapsedDays} día${b.elapsedDays>1?'s':''} transcurrido${b.elapsedDays>1?'s':''}</b> (de ${b.totalPeriodDays} días del periodo), sin adelantar pérdidas futuras.</small>`:''}
+    <div class=g>
+      ${kp('Total Orina',fmtMl(b.orina),'ap')}
+      ${kp('Total Fístula',fmtMl(b.fistula),'ga')}
+      ${kp('Total Estoma',fmtMl(b.estoma),'ga')}
+      ${b.insens>0?kp(`Pérd. insensibles (${b.elapsedDays}d)`,fmtMl(b.insens)):''}
+      ${kp('Total Egresos',fmtMl(b.egresos),'ga')}
+      ${kp('Soluciones IV/NPT',fmtMl(b.sol),'pr')}
+      ${kp('Vía Oral anotada',fmtMl(b.oral),'in')}
+      ${kp('Comidas registradas',b.comidasCount+(b.comidaMl>0?' (~'+fmtMl(b.comidaMl)+')':''))}
+      ${kp('Balance acumulado',(b.balTotal>=0?'+':'')+fmtMl(b.balTotal),b.balTotal>=0?'in':'bad')}
+    </div>
+    <div style="margin-top:12px;padding:10px;border-radius:14px;background:var(--bg);font-size:13px">
+      <b>Promedio diario real (${b.elapsedDays} día${b.elapsedDays>1?'s':''}):</b> Egresos <b>${fmtMl(avgEgr)}/día</b> · Ingresos <b>${fmtMl(avgIng)}/día</b> · Balance <b>${avgBal>=0?'+':''}${fmtMl(avgBal)}/día</b>
+    </div>
+  </div>
+
+  <div class=card>
+    <h3>💊 Resumen de medicamentos en el periodo</h3>
+    <div class=g>
+      ${kp('Tomas aplicadas',ms.totalDoses+' dosis','pr')}
+      ${kp('Fármacos distintos',ms.distinctMeds+'')}
+      ${kp('Tomas programadas (24h)',ms.planCount+'')}
+    </div>
+    ${ms.top.length?`<div style="margin-top:10px"><small style="color:var(--mu)">Más administrados:</small> ${ms.top.map(([n,c])=>`<span class=chip>💊 ${esc(n)} (${c})</span>`).join('')}</div>`:`<div style="margin-top:8px"><small style="color:var(--mu)">Sin tomas de medicamentos registradas en este periodo.</small></div>`}
+  </div>
+
+  ${RES_PERIOD!=='dia'?`<div class=card>
+    <h3>🔮 Proyección al cierre del periodo (${b.totalPeriodDays} días)</h3>
+    <small style="color:var(--mu)">Si se mantiene el ritmo promedio actual de estos ${b.elapsedDays} día${b.elapsedDays>1?'s':''}, al terminar ${RES_PERIOD==='semana'?'la semana':'el mes'} se estimaría:</small>
+    <div class=g style="margin-top:10px">
+      ${kp('Egresos proyectados',fmtMl(projEgr),'ga')}
+      ${kp('Ingresos proyectados',fmtMl(projIng),'pr')}
+      ${kp('Balance proyectado',(projBal>=0?'+':'')+fmtMl(projBal),projBal>=0?'in':'bad')}
+    </div>
+  </div>`:''}
+
+  <div class=card>
+    <h3>📈 Ingresos vs Egresos (Últimos 7 días)</h3>
+    <small><span style="color:var(--pr)">■</span> Ingresos &nbsp; <span style="color:var(--ga)">■</span> Gastos totales</small>
+    <svg viewBox="0 0 320 150" style="width:100%;margin-top:8px">
+      ${days.map((d,i)=>{
+        const w=320/7,x=i*w,ha=(d.ing/mx)*105,hb=(d.egr/mx)*105;
+        return`<rect x="${x+w*.14}" y="${120-ha}" width="${w*.34}" height="${ha}" rx="4" fill="var(--pr)"/>
+               <rect x="${x+w*.52}" y="${120-hb}" width="${w*.34}" height="${hb}" rx="4" fill="var(--ga)"/>
+               <text x="${x+w/2}" y="138" font-size="9" text-anchor="middle" fill="currentColor">${d.l}</text>`;
+      }).join('')}
+    </svg>
+  </div>
+
+  <div class=card>
+    <h3>📗 Descargar reporte en Excel (.xlsx)</h3>
+    <small style="color:var(--mu)">Selecciona el rango de fechas para generar el archivo con pestañas separadas (Resumen, Orina, Fístula, Estoma, Comida, Soluciones, Medicamentos, Tratamientos, Signos vitales, Vía Oral, Peso).</small>
+    <div class=f style="margin-top:10px">
+      ${fi('Desde','xfrom',from,'date')}
+      ${fi('Hasta','xto',to,'date')}
+    </div>
+    <div class=bar>
+      <button onclick="exportXlsx(q('xfrom').value,q('xto').value,false)">⬇️ Descargar Excel</button>
+      <button class=s onclick="exportXlsx(q('xfrom').value,q('xto').value,true)">📤 Compartir</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- Búsqueda Global ---------- */
+function gSearch(){
+  ov(`<div class=card><div style="display:flex;align-items:center"><h3 style="margin:0;flex:1">🔍 Buscar en registros</h3><button class=del style="color:var(--tx)" onclick="closeOv()">✕</button></div>
+  <input id=gsq placeholder="Escribe medicamento, solución, comida, peso, nota o fecha..." oninput="gSearchRun(this.value)">
+  <div id=gsr style="margin-top:10px"></div></div>`);
+  q('gsq').focus();gSearchRun('');
+}
+function gSearchRun(v){
+  const qq=norm(v),box=q('gsr');if(!box)return;
+  if(!qq){box.innerHTML='<small style="color:var(--mu)">Busca entre medicamentos, soluciones, comidas, peso y egresos.</small>';return;}
+  const res=act().filter(r=>[r.name,r.note,r.aspect,r.dose,r.portion,r.kg,r.date].some(x=>norm(x).includes(qq))).slice(0,30);
+  box.innerHTML=res.map(r=>{const x=T[r.type];const val=r.type==='peso'?(r.kg+' kg'):r.type==='med'?(r.dose||''):r.type==='comida'?(r.portion||fmtMl(r.ml)):fmtMl(r.ml);return`<div class=row><div class=n style="background:${x.c}">${x.i}</div><div><b>${esc(r.name||(r.type==='peso'?r.kg+' kg':fmtMl(r.ml)))}</b><br><small>${x.l} · ${r.date} ${r.time}</small></div><b>${esc(val)}</b></div>`}).join('')||'<small>Sin coincidencias.</small>';
+}
+
+/* ---------- Exportación Excel (.xlsx nativo sin librerías) ---------- */
+function crc(b){let t=crc.t,c=-1;if(!t){t=crc.t=[];for(let n=0;n<256;n++){let v=n;for(let k=0;k<8;k++)v=v&1?0xEDB88320^(v>>>1):v>>>1;t[n]=v>>>0}}for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0}
+function colRef(j){let s='';for(let n=j;n>=0;n=Math.floor(n/26)-1)s=String.fromCharCode(65+n%26)+s;return s}
+function zip(files){const e=new TextEncoder(),P=[],C=[];let off=0,cs=0;for(const[n,s]of files){const nb=e.encode(n),d=e.encode(s),c=crc(d);
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);P.push(h,nb,d);
+const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x800,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nb.length,true);g.setUint32(42,off,true);C.push(g,nb);cs+=46+nb.length;off+=30+nb.length+d.length}
+const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+return new Blob([...P,...C,z],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function sheetXml(rows){return'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{const ref=colRef(j)+(i+1);return typeof v==='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>'}
+function xlsx(sh){const N='http://schemas.openxmlformats.org/';return zip([
+['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+['_rels/.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${N}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="${N}spreadsheetml/2006/main" xmlns:r="${N}officeDocument/2006/relationships"><sheets>`+sh.map((s,i)=>`<sheet name="${esc(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${N}package/2006/relationships">`+sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>'],
+...sh.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1])])])}
+
+function exportXlsx(from,to,shareMode=false){
+  if(!from||!to)return alert('Selecciona fecha de inicio y fin.');
+  const inRange=t=>recs(t).filter(r=>r.date>=from&&r.date<=to).reverse();
+  const b=calcBalance(from,to);
+  const dates=[...new Set(act().filter(r=>r.date>=from&&r.date<=to).map(r=>r.date))].sort();
+  const dailyRows=dates.map(d=>{
+    const x=calcBalance(d,d);
+    return[d,x.orina,x.fistula,x.estoma,x.egresos,x.sol,x.oral,x.comidasCount,x.balTotal];
+  });
+
+  const sheets=[
+    ['Resumen y Balance',[
+      ['Paciente',S.profile.name||'Sin especificar','Edad',calcAge(S.profile.dob),'Peso actual (kg)',latestWeightKg()||''],
+      ['Diagnóstico',S.profile.dx||'','Periodo',`${from} a ${to}`],
+      [],
+      ['Concepto','Total'],
+      ['Orina (mL)',b.orina],
+      ['Fístula (mL)',b.fistula],
+      ['Estoma (mL)',b.estoma],
+      ['Pérdidas insensibles (mL)',b.insens],
+      ['Total Egresos (mL)',b.egresos],
+      ['Soluciones IV / NPT (mL)',b.sol],
+      ['Ingesta Vía Oral (mL)',b.oral],
+      ['Comidas registradas',b.comidasCount],
+      ['Balance Neto (mL)',b.balTotal],
+      [],
+      ['Día','Orina (mL)','Fístula (mL)','Estoma (mL)','Total Egresos (mL)','Soluciones (mL)','Oral (mL)','Comidas','Balance Día (mL)'],
+      ...dailyRows
+    ]],
+    ['Orina',[['Fecha','Hora','Cantidad (mL)','Aspecto','Nota'],...inRange('orina').map(r=>[r.date,r.time,r.ml,r.aspect,r.note])]],
+    ['Fistula',[['Fecha','Hora','Cantidad (mL)','Aspecto','Nota'],...inRange('fistula').map(r=>[r.date,r.time,r.ml,r.aspect,r.note])]],
+    ['Estoma',[['Fecha','Hora','Cantidad (mL)','Consistencia','Nota'],...inRange('estoma').map(r=>[r.date,r.time,r.ml,r.aspect,r.note])]],
+    ['Comida',[['Fecha','Hora','Tipo','Descripción','Porción','Líquido aprox. (mL)','Nota'],...inRange('comida').map(r=>[r.date,r.time,r.aspect,r.name,r.portion,r.ml||0,r.note])]],
+    ['Soluciones',[['Fecha Inicio','Hora Inicio','Solución','Cantidad total (mL)','Fecha Fin','Hora Fin','Nota'],...inRange('solucion').map(r=>[r.date,r.time,r.name,r.ml,r.endDate,r.endTime,r.note])]],
+    ['Medicamentos',[['Fecha','Hora','Medicamento','Dosis','Vía','Ciclo','Nota'],...inRange('med').map(r=>[r.date,r.time,r.name,r.dose,r.via,r.treatmentId?((S.treatments.find(t=>t.id===r.treatmentId)||{}).cycle||''):'',r.note])]],
+    ['Tratamientos',[['Medicamento','Ciclo','Dosis','Vía','Cada (h)','Duración','Límite','Avance','Estado','Inicio','Fin','Tomas','Nota'],...trts().sort((a,b)=>norm(a.name).localeCompare(norm(b.name))||(a.cycle||1)-(b.cycle||1)).map(t=>{const ev=evalTrt(t);return[t.name,t.cycle||1,t.dose,t.via,t.freqHours||'',t.durationType==='doses'?'Por dosis':t.durationType==='days'?'Por días':'Indeterminado',t.limit||'',ev.progress,t.status==='finished'?'Finalizado':t.status==='paused'?'Pausado':'Activo',t.startDate,t.endDate||'',ev.count,t.note]})]],
+    ['Signos vitales',[['Fecha','Hora','Temp (°C)','Sistólica','Diastólica','FC (lpm)','SpO2 (%)','Nota'],...activeVitals().filter(v=>v.date>=from&&v.date<=to).reverse().map(v=>[v.date,v.time,hasV(v.temp)?+v.temp:'',hasV(v.sys)?+v.sys:'',hasV(v.dia)?+v.dia:'',hasV(v.hr)?+v.hr:'',hasV(v.spo2)?+v.spo2:'',v.note])]],
+    ['Via Oral',[['Fecha','Hora','Bebida','Cantidad (mL)','Nota'],...inRange('oral').map(r=>[r.date,r.time,r.name,r.ml,r.note])]],
+    ['Peso',[['Fecha','Hora','Peso (kg)','Nota'],...inRange('peso').map(r=>[r.date,r.time,r.kg,r.note])]]
+  ];
+
+  saveFile(xlsx(sheets),`control-clinico-v${VER}-${from}-a-${to}.xlsx`,shareMode);
+}
+
+function saveFile(blob,name,shareMode=false){
+  S.ui.lastBk=iso(new Date());save();
+  if(shareMode){
+    const f=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:name}).then(()=>toast('📤 Compartido')).catch(()=>forceDl(blob,name));
+      return;
+    }
+  }
+  forceDl(blob,name);
+}
+function forceDl(blob,name){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.style.display='none';a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},2000);
+  toast('📥 Descargado: '+name);
+}
+
+/* ---------- Sincronización JSON entre cuidadores con fusión inteligente ---------- */
+function syncOut(sh=false){
+  const payload={app:'control_clinico',v:VER,schema:SCH,exported:Date.now(),profile:S.profile,records:S.records,treatments:S.treatments,vitals:S.vitals,notes:S.notes,ui:S.ui};
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+  saveFile(blob,`respaldo-clinico-v${VER}-${iso(new Date())}.json`,sh);
+}
+
+let PENDING=null;
+
+/* Clave de contenido: detecta duplicados con ID distinto (dos cuidadores anotaron lo mismo) */
+const kRec=r=>[r.type,r.date,r.time,r.ml||'',norm(r.name),norm(r.dose),r.kg||''].join('|');
+const kTrt=t=>[norm(t.name),t.cycle||1,t.startDate].join('|');
+const kVit=v=>[v.date,v.time,v.temp,v.sys,v.dia,v.hr,v.spo2].join('|');
+const kNote=n=>[norm(n.text),n.date].join('|');
+
+function diffList(local,incoming,keyFn){
+  const byId=new Map(local.map(x=>[x.id,x]));
+  const cnt=new Map();
+  local.filter(x=>!x.deleted).forEach(x=>{const k=keyFn(x);cnt.set(k,(cnt.get(k)||0)+1)});
+  const add=[],upd=[];let same=0,dup=0,gone=0;
+  incoming.forEach(r=>{
+    const l=byId.get(r.id);
+    if(l){
+      if(!l.deleted){const k=keyFn(l);if(cnt.get(k)>0)cnt.set(k,cnt.get(k)-1)}
+      if((r.updated||0)>(l.updated||0)){upd.push(r);if(r.deleted&&!l.deleted)gone++;}else same++;
+      return;
+    }
+    if(r.deleted){same++;return;}
+    const k=keyFn(r);
+    if(cnt.get(k)>0){cnt.set(k,cnt.get(k)-1);dup++;return;}
+    add.push(r);
+  });
+  return{add,upd,same,dup,gone};
+}
+function applyDiff(local,d){
+  const byId=new Map(local.map(x=>[x.id,x]));
+  d.upd.forEach(r=>Object.assign(byId.get(r.id),r));
+  d.add.forEach(r=>local.push(r));
+}
+
+function planMerge(d){
+  const trtIn=(d.treatments||[]).map(normTrt);
+  (d.schedules||[]).forEach(sc=>{if(!trtIn.some(t=>t.id===sc.id))trtIn.push(schedToTrt(sc));});
+  /* Si el mismo ciclo ya existe aquí con otro ID, las tomas del archivo se enlazan al tratamiento local */
+  const remap={};
+  trtIn.forEach(t=>{
+    if(S.treatments.some(x=>x.id===t.id))return;
+    const m=S.treatments.find(x=>!x.deleted&&kTrt(x)===kTrt(t));
+    if(m)remap[t.id]=m.id;
+  });
+  const recsIn=(d.records||[]).map(r=>{
+    r=migRec(r);
+    if(!r.treatmentId&&r.schedId)r.treatmentId=r.schedId;
+    if(remap[r.treatmentId])r.treatmentId=remap[r.treatmentId];
+    return r;
+  });
+  const vitIn=(d.vitals||[]).map(v=>({temp:'',sys:'',dia:'',hr:'',spo2:'',note:'',updated:0,deleted:false,...v}));
+  const notIn=(d.notes||[]).map(n=>({done:false,updated:0,deleted:false,...n}));
+  const prof=Object.keys(d.profile||{}).filter(k=>k!=='theme'&&d.profile[k]&&!S.profile[k]);
+  return{
+    rec:diffList(S.records,recsIn,kRec),
+    trt:diffList(S.treatments,trtIn,kTrt),
+    vit:diffList(S.vitals,vitIn,kVit),
+    note:diffList(S.notes,notIn,kNote),
+    prof
+  };
+}
+
+function syncIn(inp){
+  const f=inp.files[0];if(!f)return;
+  f.text().then(t=>{
+    let d;
+    try{d=JSON.parse(t);if(d.app!=='control_clinico')throw 0;}catch{return alert('Archivo de respaldo no válido.');}
+    PENDING=d;
+    showMergePlan(planMerge(d),d);
+  });
+}
+
+function showMergePlan(P,d){
+  const rows=[['Registros (líquidos, meds, peso…)',P.rec],['Tratamientos',P.trt],['Signos vitales',P.vit],['Notas',P.note]];
+  const nNew=rows.reduce((s,[,x])=>s+x.add.length,0),nUpd=rows.reduce((s,[,x])=>s+x.upd.length,0);
+  const nDup=rows.reduce((s,[,x])=>s+x.dup,0),nSame=rows.reduce((s,[,x])=>s+x.same,0),nGone=rows.reduce((s,[,x])=>s+x.gone,0);
+  const byType={};P.rec.add.forEach(r=>{const l=(T[r.type]||{l:r.type}).l;byType[l]=(byType[l]||0)+1});
+  const nothing=nNew+nUpd+P.prof.length===0;
+  ov(`<div class=card><div style="display:flex;align-items:center"><h3 style="margin:0;flex:1">🔄 Fusión de respaldo</h3><button class=del style="color:var(--tx)" onclick="PENDING=null;closeOv()">✕</button></div>
+    <small style="color:var(--mu)">Archivo de la versión ${esc(d.v||'1.0')}${d.exported?' · exportado el '+iso(new Date(d.exported)):''}. Nada se aplica hasta que confirmes.</small>
+    <div class=g style="margin-top:12px">
+      ${kp('Se añadirán',nNew+' nuevos','in')}
+      ${kp('Se actualizarán',nUpd+(nGone?` (${nGone} eliminados)`:''),'ap')}
+      ${kp('Se omitirán',(nSame+nDup)+'','')}
+    </div>
+    ${nDup?`<small style="display:block;margin-top:8px;color:var(--mu)">🔎 ${nDup} omitido${nDup>1?'s':''} por ser posible duplicado (mismo contenido y hora aunque con distinto ID).</small>`:''}
+    ${P.prof.length?`<small style="display:block;margin-top:6px;color:var(--mu)">🩺 Se completarán ${P.prof.length} campo${P.prof.length>1?'s':''} vacío${P.prof.length>1?'s':''} de los datos del paciente.</small>`:''}
+    <div class=sc style="margin-top:10px"><table>
+      <tr><th>Categoría</th><th>Nuevos</th><th>Actualiz.</th><th>Omitidos</th></tr>
+      ${rows.map(([l,x])=>`<tr><td>${l}</td><td>${x.add.length}</td><td>${x.upd.length}</td><td>${x.same+x.dup}</td></tr>`).join('')}
+    </table></div>
+    ${Object.keys(byType).length?`<div style="margin-top:8px">${Object.entries(byType).map(([l,c])=>`<span class=chip>${esc(l)}: ${c}</span>`).join('')}</div>`:''}
+    <small style="display:block;margin-top:8px;color:var(--mu)">Regla: se compara el ID de cada registro y su marca de tiempo; se conserva la versión más reciente. Tus registros más nuevos nunca se sobrescriben.</small>
+    <div class=bar>
+      ${nothing?'<small>✅ No hay nada nuevo que combinar.</small>':`<button onclick="applyMerge()">✅ Combinar ${nNew+nUpd} cambio${nNew+nUpd===1?'':'s'}</button>`}
+      <button class=s onclick="PENDING=null;closeOv()">${nothing?'Cerrar':'Cancelar'}</button>
+    </div></div>`);
+}
+
+function applyMerge(){
+  const d=PENDING;if(!d)return;
+  const P=planMerge(d);
+  applyDiff(S.records,P.rec);
+  applyDiff(S.treatments,P.trt);
+  applyDiff(S.vitals,P.vit);
+  applyDiff(S.notes,P.note);
+  P.prof.forEach(k=>{S.profile[k]=d.profile[k]});
+  const n=['rec','trt','vit','note'].reduce((s,k)=>s+P[k].add.length,0),u=['rec','trt','vit','note'].reduce((s,k)=>s+P[k].upd.length,0);
+  PENDING=null;
+  refreshTrts();save();theme();cl();closeOv();render();
+  toast(`✅ Fusión lista: ${n} nuevos, ${u} actualizados`,4500);
+}
+
+/* ---------- Perfil, Ajustes Avanzados, Botones Rápidos y Versiones ---------- */
+let CFG='paciente';
+const CFGT=[
+  ['paciente','🩺 Paciente'],
+  ['clinico','⚖️ Balance y Pestañas'],
+  ['rapidos','⚡ Botones Rápidos'],
+  ['apariencia','🎨 Apariencia'],
+  ['datos','🔄 Datos'],
+  ['versiones','🧩 Versiones']
+];
+const uiSet=(k,v)=>{S.ui[k]=v;save();theme();render()};
+const pSet=(k,v)=>{S.profile[k]=v;save();theme()};
+const hcSet=(k,v)=>{S.ui.homeCards={...S.ui.homeCards,[k]:v?1:0};save();render()};
+const chk=(l,on,fn)=>`<label style="display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--tx);margin:6px 0"><input type=checkbox style="width:auto" ${on?'checked':''} onchange="${fn}"> ${l}</label>`;
+function moveGastoTab(i,dir){
+  const a=S.ui.gastosOrder,j=i+dir;
+  if(j<0||j>=a.length)return;
+  [a[i],a[j]]=[a[j],a[i]];
+  SUB.gastos=a[0];
+  save();profile();render();
+}
+function closeOv(){const o=$('#ov');o&&o.remove()}
+function ov(h){closeOv();const o=document.createElement('div');o.id='ov';o.onclick=e=>{if(e.target===o)closeOv()};o.innerHTML=h;document.body.append(o)}
+
+function editQuickBtnModal(btnId){
+  const qb=(S.ui.quickButtons||[]).find(x=>x.id===btnId);if(!qb)return;
+  ov(`<div class=card><h3>✏️ Editar botón rápido</h3>
+    <div class=f>
+      ${fi('Etiqueta del botón','eq_lbl',qb.label,'text','placeholder="Ej. +200mL Agua"')}
+      ${fi('Ícono / Emoji','eq_ico',qb.icon||'🥤','text')}
+      ${fi('Nombre al registrar (si suma mL)','eq_nm',qb.defaultName||'','text','placeholder="Ej. Agua o Suero"')}
+      ${fi('Cantidad directa en mL (0 = abrir pantalla)','eq_ml',qb.ml??0,'number','min=0 step=any')}
+    </div>
+    <div class=bar>
+      <button onclick="saveQuickBtnEdit('${btnId}')">Guardar</button>
+      <button class=s onclick="CFG='rapidos';profile()">Volver</button>
+    </div>
+  </div>`);
+}
+function saveQuickBtnEdit(btnId){
+  const qb=(S.ui.quickButtons||[]).find(x=>x.id===btnId);if(!qb)return;
+  const mlVal=parseFloat(q('eq_ml').value)||0;
+  qb.label=q('eq_lbl').value.trim()||qb.label;
+  qb.icon=q('eq_ico').value.trim()||qb.icon;
+  qb.defaultName=q('eq_nm').value.trim();
+  qb.ml=mlVal>0?mlVal:null;
+  save();CFG='rapidos';profile();render();toast('✅ Botón rápido actualizado');
+}
+function addQuickBtnFromModal(){
+  const lbl=q('nq_lbl').value.trim();
+  if(!lbl)return alert('Escribe una etiqueta para el botón.');
+  const mlVal=parseFloat(q('nq_ml').value)||0;
+  S.ui.quickButtons.push({
+    id:'q_'+Date.now(),
+    type:q('nq_tp').value,
+    label:lbl,
+    icon:q('nq_ico').value.trim()||'💧',
+    defaultName:q('nq_nm').value.trim(),
+    ml:mlVal>0?mlVal:null
+  });
+  save();CFG='rapidos';profile();render();toast('➕ Botón rápido añadido');
+}
+function delQuickBtn(btnId){
+  if((S.ui.quickButtons||[]).length<=1)return alert('Deja al menos un botón rápido.');
+  S.ui.quickButtons=S.ui.quickButtons.filter(x=>x.id!==btnId);
+  save();CFG='rapidos';profile();render();
+}
+
+function profile(){
+  const P=S.profile,U=S.ui,hc=U.homeCards||{};let b='';
+  if(CFG==='paciente'){
+    b=`<div style="text-align:center;margin:8px 0">${P.photo?`<img src="${P.photo}" style="width:105px;height:105px;border-radius:50%;object-fit:cover;border:3px solid var(--pr)">`:'<div style="font-size:54px">🩺</div>'}</div>
+    <div class=f>
+      <div><label>Foto del paciente (opcional)</label><input type=file accept="image/*" onchange="photo(this)"></div>
+      <div><label>Nombre completo</label><input value="${esc(P.name)}" oninput="pSet('name',this.value)"></div>
+      <div><label>Fecha de nacimiento</label><input type=date value="${esc(P.dob)}" onchange="pSet('dob',this.value);profile()"></div>
+      <div><label>Peso actual (kg)</label><input type=number step=any value="${esc(P.weight)}" oninput="pSet('weight',this.value)"></div>
+      <div><label>Estatura (cm, opc.)</label><input type=number step=any value="${esc(P.height)}" oninput="pSet('height',this.value)"></div>
+      <div><label>Tipo de sangre (opc.)</label><input value="${esc(P.blood)}" placeholder="Ej. O+" oninput="pSet('blood',this.value)"></div>
+      <div><label>Tipo de estoma / fístula</label><input value="${esc(P.dx)}" placeholder="Ej. Ileostomía" oninput="pSet('dx',this.value)"></div>
+      <div><label>Alergias a medicamentos</label><input value="${esc(P.allergies)}" placeholder="Ej. Ninguna / Penicilina" oninput="pSet('allergies',this.value)"></div>
+      <div><label>Médico tratante</label><input value="${esc(P.doctor)}" oninput="pSet('doctor',this.value)"></div>
+      <div><label>Teléfono de emergencia</label><input type=tel value="${esc(P.emergencyPhone)}" oninput="pSet('emergencyPhone',this.value)"></div>
+    </div>`;
+  }else if(CFG==='clinico'){
+    b=`<h3>⚖️ Parámetros de Balance</h3>
+    <div class=f>
+      <div><label>Meta de balance diario (mL)</label><input type=number value="${U.targetBal}" oninput="uiSet('targetBal',+this.value||0)"></div>
+      <div><label>¿Incluir pérdida insensible (~12 mL/kg)?</label><select onchange="uiSet('incInsensible',this.value==='1')"><option value="0" ${!U.incInsensible?'selected':''}>No (solo lo medido)</option><option value="1" ${U.incInsensible?'selected':''}>Sí (solo días transcurridos)</option></select></div>
+    </div>
+    <div class=f style="margin:10px 0">
+      <div><label>Alerta de retraso en tomas (minutos)</label><input type=number min=5 step=5 value="${U.lateMin||30}" oninput="uiSet('lateMin',Math.max(5,+this.value||30))"></div>
+    </div>
+    <small style="color:var(--mu);display:block;margin-bottom:6px">Semáforo de tratamientos: borde <b>verde</b> a tiempo, <b>ámbar</b> pasado este retraso y <b>rojo</b> al doble.</small>
+    ${chk('Prorratear soluciones / NPT por horas dentro de cada día (recomendado para NPT de 12h+)',U.prorateInfusion!==false,"uiSet('prorateInfusion',this.checked)")}
+    ${chk('Sumar líquidos anotados en Comida al balance hídrico',U.countFoodFluid,"uiSet('countFoodFluid',this.checked)")}
+    <h3 style="margin-top:14px">📑 Orden de pestañas en "Gastos"</h3>
+    <small style="color:var(--mu)">La primera pestaña será la que se abra por defecto.</small>
+    <div style="margin-top:8px">
+      ${U.gastosOrder.map((k,i)=>`<div class=row style="grid-template-columns:1fr auto;padding:7px 10px">
+        <b>${GASTOS_META[k][0]}</b>
+        <div>
+          <button class=s style="padding:4px 9px" onclick="moveGastoTab(${i},-1)">▲</button>
+          <button class=s style="padding:4px 9px" onclick="moveGastoTab(${i},1)">▼</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }else if(CFG==='rapidos'){
+    b=`<h3>⚡ Botones de Registro Rápido</h3>
+    <small style="color:var(--mu)">Edita el texto o cantidad de cualquier botón (por ejemplo cambiar "+200mL Agua" a "+200mL Suero") o agrega uno nuevo.</small>
+    <div style="margin-top:10px">
+      ${(U.quickButtons||[]).map(qb=>`<div class=row style="grid-template-columns:30px 1fr auto;padding:7px 10px">
+        <span style="font-size:18px;text-align:center">${esc(qb.icon||'⚡')}</span>
+        <div><b>${esc(qb.label)}</b><br><small>${qb.ml>0?`Suma directa: <b>${qb.ml} mL</b> · Nombre: <i>${esc(qb.defaultName||'Sin nombre')}</i>`:'Abre formulario de '+esc(qb.type)}</small></div>
+        <div>
+          <button class=del style="color:var(--pr)" onclick="editQuickBtnModal('${qb.id}')">✏️</button>
+          <button class=del onclick="delQuickBtn('${qb.id}')">🗑️</button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <h3 style="margin-top:12px">➕ Nuevo botón rápido</h3>
+    <div class=f>
+      ${fi('Etiqueta','nq_lbl','','text','placeholder="Ej. +250mL Suero"')}
+      ${fi('Emoji','nq_ico','💧','text')}
+      ${fs('Categoría','nq_tp',[['oral','Vía Oral'],['orina','Orina'],['fistula','Fístula'],['estoma','Estoma'],['comida','Comida'],['solucion','Soluciones'],['med','Medicamentos'],['peso','Peso'],['vitales','Signos vitales']],'oral')}
+      ${fi('mL directos (0 para ir a pantalla)','nq_ml','0','number','min=0 step=any')}
+      ${fi('Nombre del registro (opc.)','nq_nm','','text','placeholder="Ej. Suero oral"')}
+    </div>
+    <div class=bar><button onclick=addQuickBtnFromModal()>Agregar botón</button></div>`;
+  }else if(CFG==='apariencia'){
+    b=`<h3>🎨 Tema, Pantalla y Colores</h3>
+    <div class=f>
+      <div><label>Tema de la app</label><select onchange="pSet('theme',this.value)"><option value=light ${P.theme==='light'?'selected':''}>☀️ Claro</option><option value=dark ${P.theme==='dark'?'selected':''}>🌙 Oscuro</option></select></div>
+      <div><label>Tamaño de texto</label><select onchange="uiSet('fs',+this.value)"><option value=14 ${U.fs===14?'selected':''}>Pequeño</option><option value=15 ${U.fs===15?'selected':''}>Normal</option><option value=17 ${U.fs===17?'selected':''}>Grande</option></select></div>
+      <div><label>Pantalla al abrir</label><select onchange="uiSet('start',this.value)"><option value=inicio ${U.start==='inicio'?'selected':''}>Inicio</option><option value=gastos ${U.start==='gastos'?'selected':''}>Gastos</option><option value=orina ${U.start==='orina'?'selected':''}>Orina</option><option value=meds ${U.start==='meds'?'selected':''}>Meds y Sol.</option><option value=resumen ${U.start==='resumen'?'selected':''}>Resumen</option><option value=mas ${U.start==='mas'?'selected':''}>Más</option></select></div>
+      <div><label>Inicio de semana</label><select onchange="uiSet('wk',this.value)"><option value=lun ${U.wk==='lun'?'selected':''}>Lunes</option><option value=dom ${U.wk==='dom'?'selected':''}>Domingo</option></select></div>
+    </div>
+    <label style="margin-top:12px">Color principal de botones e íconos</label>
+    <div class=bar style="margin-top:6px">
+      ${ACCENTS.map(([v,c,n])=>`<span class=sw title="${n}" style="background:${c};outline:${(U.accent||'')===v?'3px solid var(--tx)':'none'}" onclick="uiSet('accent','${v}');profile()"></span>`).join('')}
+      <input type=color value="${U.accent||'#00897B'}" style="width:32px;height:32px;padding:2px;border-radius:50%" onchange="uiSet('accent',this.value);profile()">
+    </div>
+    <h3 style="margin-top:14px">🏠 Tarjetas visibles en Inicio</h3>
+    ${chk('Próximos medicamentos (24h)',hc.meds24!==0,"hcSet('meds24',this.checked)")}
+    ${chk('Botones de registro rápido',hc.quick!==0,"hcSet('quick',this.checked)")}
+    ${chk('Desglose de hoy',hc.breakdown!==0,"hcSet('breakdown',this.checked)")}
+    ${chk('Últimas aplicaciones',hc.recent!==0,"hcSet('recent',this.checked)")}
+    ${chk('Eliminar registros sin pedir confirmación',U.noconf,"uiSet('noconf',this.checked)")}`;
+  }else if(CFG==='datos'){
+    b=`<h3>🔄 Sincronizar entre Celular y PC (Sin nube)</h3>
+    <small style="color:var(--mu)">Compatible con respaldos de v1.0 a v2.2. Exporta este archivo y ábrelo en tu otro dispositivo con "Recibir y fusionar": verás un resumen de lo que se añadirá antes de combinar, y los duplicados se omiten.</small>
+    <div class=bar>
+      <button onclick="syncOut(false)">⬇️ Exportar datos (.json)</button>
+      <button class=s onclick="syncOut(true)">📤 Compartir</button>
+      <label style="margin:0"><span style="display:inline-block;padding:9px 14px;border-radius:14px;border:1.5px solid var(--ln);cursor:pointer;font-weight:600">📥 Recibir y fusionar</span><input type=file accept=".json" class=hid onchange="syncIn(this)"></label>
+    </div>
+    <h3 style="margin-top:16px">🧹 Mantenimiento</h3>
+    <div class=bar>
+      <button class=s onclick="if(confirm('¿Limpiar caché para actualizar la app?'))caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>location.reload())">Actualizar app</button>
+      <button style="background:var(--ga)" onclick="if(confirm('¿Borrar todos los datos de v2.2?')&&confirm('¿Seguro?')){localStorage.removeItem(KEY);location.reload()}">🗑️ Borrar todo</button>
+    </div>`;
+  }else{
+    b=`<h3>🧩 Versiones de Control Clínico</h3>
+    ${VERSIONS.map(([v,p,l])=>`<a class=ver href="${p}">${l}${v===VER?' ✓':''}</a>`).join('')}
+    <small style="color:var(--mu);display:block;margin-top:8px">Al actualizar a v2.2 tus datos de v2.1, v2.0 o v1.0 se conservan e importan automáticamente. Tus horarios anteriores se convierten en tratamientos.</small>
+    <div class=bar>
+      <button class=s onclick="navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).finally(()=>location.reload())">🔃 Buscar actualización</button>
+    </div>`;
+  }
+  ov(`<div class=card><div style="display:flex;align-items:center"><h3 style="margin:0;flex:1">⚙️ Perfil y Ajustes</h3><button class=del style="color:var(--tx)" onclick="closeOv()">✕</button></div>
+  <div style="display:flex;gap:6px;overflow-x:auto;padding:10px 0">${CFGT.map(([k,l])=>`<button class="${CFG===k?'':'s'}" style="white-space:nowrap;padding:7px 12px" onclick="CFG='${k}';profile()">${l}</button>`).join('')}</div>${b}</div>`);
+}
+
+function photo(inp){
+  const f=inp.files[0];if(!f)return;
+  const im=new Image();
+  im.onload=()=>{
+    const c=document.createElement('canvas');c.width=c.height=256;
+    const x=c.getContext('2d'),s=Math.min(im.width,im.height);
+    x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);
+    S.profile.photo=c.toDataURL('image/jpeg',.85);save();theme();profile();
+  };
+  im.src=URL.createObjectURL(f);
+}
+
+refreshTrts();save();theme();nav();cl();render();
+/* Refresca el semáforo cada minuto sin tocar formularios abiertos */
+setInterval(()=>{
+  if(document.hidden||$('#ov'))return;
+  refreshTrts(true);
+  if(cur==='inicio')home();
+  else if(cur==='meds'&&SUB.meds==='plan')fillTrtLive();
+},60000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
