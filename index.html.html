@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Control Clínico v2.2</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#00897B">
+<style>
+:root{--bg:#f0f6f5;--card:#fff;--tx:#1d2d2b;--mu:#6e8582;--ln:#dce8e6;--pr:#00897B;--pr2:#4db6ac;--in:#00b894;--ga:#ff6b6b;--ap:#f5a623;--sh:0 6px 20px rgba(0,137,123,.14)}
+[data-theme=dark]{--bg:#121e1d;--card:#1a2b29;--tx:#e8f5f3;--mu:#8ba8a4;--ln:#28403d;--sh:0 6px 20px rgba(0,0,0,.45)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs,15px) system-ui,-apple-system,sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border-radius:0 0 22px 22px;box-shadow:var(--sh)}
+header h1{font-size:17px;margin:0}header small{opacity:.92;font-size:12px}
+.hbtn{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#ffffff33 center/cover;display:grid;place-items:center;font-size:17px;cursor:pointer;color:#fff;padding:0}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.k{border-radius:14px;padding:10px;background:var(--bg)}.k small{color:var(--mu);display:block;font-size:11.5px}.k b{font-size:16px}
+.in,.ok{color:var(--in)}.ga,.bad{color:var(--ga)}.ap{color:var(--ap)}.pr{color:var(--pr)}
+input,select,textarea,button{font:inherit;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:68px}
+button{cursor:pointer;width:auto;background:var(--pr);color:#fff;border:0;font-weight:600;border-radius:14px}
+button.s{background:var(--bg);color:var(--tx);border:1.5px solid var(--ln)}
+label{font-size:12px;color:var(--mu);display:block;margin:0 0 3px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:10px;border-radius:14px;background:var(--bg);margin-bottom:8px}
+.n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.row small{color:var(--mu)}.chip{display:inline-block;border-radius:20px;padding:2px 9px;background:var(--card);font-size:11px;margin:3px 4px 0 0;color:var(--tx)}
+.del{background:none;color:var(--ga);padding:4px 8px;font-size:17px;border-radius:10px}
+.seg{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}.seg button{flex:1;white-space:nowrap;padding:9px 10px}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:840px;margin:auto;display:flex;background:var(--card);border-radius:26px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:5px;z-index:6}
+nav button{flex:1;background:none;color:var(--mu);font-size:9.5px;padding:6px 0;border-radius:20px}
+nav button.on{background:var(--pr);color:#fff}nav span{display:block;font-size:17px;margin-bottom:1px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 6px;text-align:right;border-bottom:1px solid var(--ln)}td:first-child,th:first-child{text-align:left}
+.sc{overflow:auto}
+#ov{position:fixed;inset:0;background:#0007;z-index:9;display:grid;place-items:center;padding:12px}
+#ov>.card{width:100%;max-width:490px;max-height:92vh;overflow:auto;margin:0;border-radius:22px}
+.hid{display:none!important}.bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+a.ver{display:block;padding:10px 12px;border-radius:14px;background:var(--bg);color:var(--tx);text-decoration:none;margin-bottom:6px;font-weight:500}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1d2d2b;color:#fff;padding:10px 18px;border-radius:16px;font-size:13px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:opacity .25s}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;display:inline-block}
+.qbtn{border-radius:14px;padding:10px 8px;font-size:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pill-urg{background:rgba(255,107,107,.16);color:var(--ga);border:1px solid rgba(255,107,107,.35)}
+.pill-soon{background:rgba(245,166,35,.16);color:var(--ap);border:1px solid rgba(245,166,35,.35)}
+.pill-ok{background:rgba(0,184,148,.16);color:var(--in);border:1px solid rgba(0,184,148,.35)}
+
+/* Cuadros de "Más" */
+.mas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.mas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mas-tile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px;border-radius:20px;background:var(--card);color:var(--tx);border:1.5px solid var(--ln);box-shadow:var(--sh);text-align:left;width:100%}
+.mas-tile:active{transform:scale(.98)}
+.mas-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--bg)}
+.mas-tile small{color:var(--mu);font-size:12px;font-weight:400}
+.back-btn{margin-bottom:12px;border-radius:999px;padding:8px 15px;font-size:13px}
+
+/* Semáforo y progreso en tratamientos */
+.trt-card{border-radius:18px;padding:13px;background:var(--bg);margin-bottom:10px;border:2px solid var(--ln)}
+.sem-verde{border-color:var(--in)}
+.sem-ambar{border-color:var(--ap);background:rgba(245,166,35,.07)}
+.sem-rojo{border-color:var(--ga);background:rgba(255,107,107,.08)}
+.pbar{height:8px;border-radius:999px;background:rgba(128,128,128,.22);overflow:hidden;margin:8px 0}
+.pbar>div{height:100%;border-radius:999px;background:var(--pr)}
+
+/* Resumen clínico imprimible */
+.doc-sheet{background:#fff;color:#111;border-radius:16px;padding:20px;border:1px solid #d6e0df}
+.doc-sheet h2,.doc-sheet h3{color:#0b4f48;margin:14px 0 6px}
+.doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;background:#f4f8f7;padding:10px 12px;border-radius:12px;font-size:13px}
+.doc-sheet table{color:#111}.doc-sheet th,.doc-sheet td{border-bottom:1px solid #cbd5d4}
+
+@media print{
+  header,nav,#toast,#ov,.no-print{display:none!important}
+  body{background:#fff!important;color:#000!important;padding:0!important}
+  main{max-width:100%!important;padding:0!important}
+  .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+  .doc-sheet{border:0!important;padding:0!important}
+}
+</style></head><body>
+<header>
+  <div style="flex:1;min-width:0"><h1 id="hi">Control Clínico</h1><small id="dt"></small></div>
+  <button class="hbtn" title="Buscar registro" onclick="gSearch()">🔍</button>
+  <div id="av" class="hbtn" title="Perfil y Configuración" onclick="profile()"></div>
+</header>
+<main id="m"></main>
+<nav id="nv"></nav>
+<datalist id="cl"></datalist>
+<div id="toast" class="hid"></div>
+
+<script>
+const VER='2.2',KEY='control_clinico_v21',OLD_KEYS=['control_clinico_v2','control_clinico_v1'],SCH=4;
+const VERSIONS=[
+  ['2.2','./','Versión 2.2 (actual · tratamientos por ciclo, Más en cuadros, signos vitales y fusión inteligente)'],
+  ['2.1','./v21/','Versión 2.1'],
+  ['2.0','./v2/','Versión 2.0'],
+  ['1.0','./v1/','Versión 1.0 (original)']
+];
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0'),q=i=>($('#ov')||document).querySelector('#'+i);
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const nowTime=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const fmtMl=n=>Math.round(n||0).toLocaleString('es-MX')+' mL';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+const T={
+  orina:{l:'Orina',s:'orina',c:'#f5a623',i:'💧'},
+  estoma:{l:'Estoma',s:'estoma',c:'#e17055',i:'🟠'},
+  fistula:{l:'Fístula',s:'fístula',c:'#ff6b6b',i:'🩹'},
+  oral:{l:'Vía Oral (aprox.)',s:'ingesta oral',c:'#00cec9',i:'🥤'},
+  comida:{l:'Comida (aprox.)',s:'comida',c:'#6ab04c',i:'🍲'},
+  solucion:{l:'Soluciones / NPT',s:'solución',c:'#0984e3',i:'🩺'},
+  med:{l:'Medicamentos',s:'medicamento',c:'#6c5ce7',i:'💊'},
+  peso:{l:'Peso corporal',s:'registro de peso',c:'#00a896',i:'⚖️'}
+};
+
+const OPT_ORINA=['🟡 Amarilla normal','⚪ Transparente / Muy clara','🟠 Oscura / Concentrada','🔴 Rojiza o turbia'];
+const OPT_ESTOMA=['🥣 Semilíquida / Espesa','💧 Líquida (como agua)','💩 Pastosa / Formada'];
+const OPT_FISTULA=['🟨 Amarillento / Verdoso','💧 Líquido claro / Agua','🟫 Cafecito / Intestinal','🩸 Con sangre'];
+const OPT_COMIDA=['🥣 Caldo / Sopa','🍚 Comida blanda / Puré','🍗 Comida completa','🍎 Colación / Fruta','🥤 Licuado / Suplemento'];
+const OPT_VIA=['Oral','Intravenosa (IV)','Subcutánea','Sonda','Tópica / Otra'];
+const OPT_SOL=['Solución Hartmann','Solución Salina 0.9%','Solución Glucosada 5%','Nutrición Parenteral (NPT)','Otra solución'];
+const OPT_FREQ=[['','— Dosis única / Sin horario fijo —'],['4','Cada 4 horas'],['6','Cada 6 horas'],['8','Cada 8 horas'],['12','Cada 12 horas'],['24','Cada 24 horas (1 vez al día)'],['custom','Otro intervalo (horas)...']];
+
+const DEF_QUICK=[
+  {id:'q_orina',type:'orina',ml:null,label:'+ Orina',icon:'💧',defaultName:''},
+  {id:'q_fistula',type:'fistula',ml:null,label:'+ Fístula',icon:'🩹',defaultName:''},
+  {id:'q_comida',type:'comida',ml:null,label:'+ Comida',icon:'🍲',defaultName:''},
+  {id:'q_estoma',type:'estoma',ml:null,label:'+ Estoma',icon:'🟠',defaultName:''},
+  {id:'q_sol',type:'solucion',ml:null,label:'+ Solución',icon:'🩺',defaultName:''},
+  {id:'q_med',type:'med',ml:null,label:'+ Meds',icon:'💊',defaultName:''},
+  {id:'q_oral200',type:'oral',ml:200,label:'+200mL Agua',icon:'🥤',defaultName:'Agua'}
+];
+
+const TABS=[
+  ['inicio','Inicio','🏠'],
+  ['gastos','Gastos','📊'],
+  ['orina','Orina','💧'],
+  ['meds','Meds y Sol.','💊'],
+  ['resumen','Resumen','📋'],
+  ['mas','Más','➕']
+];
+
+const DEF_GASTOS_ORDER=['fistula','oral','comida','estoma'];
+const GASTOS_META={
+  fistula:['🩹 Fístula','fistula'],
+  oral:['🥤 Vía Oral','oral'],
+  comida:['🍲 Comida','comida'],
+  estoma:['🟠 Estoma','estoma']
+};
+
+/* Sin pestañas duplicadas: Goteo sale de Meds */
+const SUBS_MEDS=[
+  ['med','💊 Medicamentos','med'],
+  ['plan','⏰ Horario 24h',null],
+  ['solucion','🩺 Soluciones','solucion']
+];
+
+const ACCENTS=[
+  ['','#00897B','Verde Clínico'],
+  ['#0984e3','#0984e3','Azul Médico'],
+  ['#6C5CE7','#6C5CE7','Morado'],
+  ['#00b894','#00b894','Esmeralda'],
+  ['#e17055','#e17055','Terracota'],
+  ['#e84393','#e84393','Magenta'],
+  ['#2d3436','#2d3436','Grafito']
+];
+
+const F={};
+Object.keys(T).forEach(t=>F[t]={q:'',from:'',to:'',dir:'desc'});
+
+function toast(msg,ms=3200){const t=$('#toast');t.textContent=msg;t.classList.remove('hid');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hid'),ms)}
+
+function def(){
+  return{
+    schema:SCH,
+    profile:{name:'',dob:'',weight:'',height:'',blood:'',allergies:'',dx:'',doctor:'',emergencyPhone:'',photo:'',theme:'light'},
+    records:[],
+    schedules:[],
+    treatments:[],
+    vitals:[],
+    notes:[],
+    ui:{
+      accent:'',fs:15,wk:'lun',start:'inicio',
+      incInsensible:false,targetBal:0,
+      countFoodFluid:false,prorateInfusion:true,
+      noconf:false,lastBk:'',
+      gastosOrder:[...DEF_GASTOS_ORDER],
+      quickButtons:DEF_QUICK.map(x=>({...x})),
+      homeCards:{meds24:1,quick:1,breakdown:1,recent:1}
+    }
+  };
+}
+
+function migRec(r){
+  return{note:'',aspect:'',time:'',endDate:'',endTime:'',dose:'',via:'',schedId:'',treatmentId:'',freqHours:0,portion:'',kg:0,...r};
+}
+
+function load(){
+  let s=null,migratedFrom='';
+  try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(!s){
+    for(const ok of OLD_KEYS){
+      try{const old=JSON.parse(localStorage.getItem(ok));if(old){s=old;migratedFrom=ok;break;}}catch{}
+    }
+  }
+  const d=def();
+  s={...d,...(s||{})};
+  s.profile={...d.profile,...s.profile};
+  s.ui={
+    ...d.ui,...s.ui,
+    homeCards:{...d.ui.homeCards,...((s.ui&&s.ui.homeCards)||{})},
+    quickButtons:(s.ui&&Array.isArray(s.ui.quickButtons)&&s.ui.quickButtons.length)?s.ui.quickButtons:DEF_QUICK.map(x=>({...x}))
+  };
+  s.records=(s.records||[]).map(migRec);
+  s.schedules=(s.schedules||[]).map(x=>({active:true,note:'',via:'Oral',deleted:false,...x}));
+  s.treatments=(s.treatments||[]).map(tr=>({
+    cycle:1,name:'',dose:'',via:'Oral',freqHours:0,
+    durationType:'indefinite',limit:null,
+    startDate:iso(new Date()),startTime:nowTime(),
+    status:'active',note:'',updated:Date.now(),deleted:false,...tr
+  }));
+  s.vitals=(s.vitals||[]).map(v=>({
+    id:v.id||crypto.randomUUID(),date:v.date||iso(new Date()),time:v.time||nowTime(),
+    temp:'',sys:'',dia:'',hr:'',spo2:'',note:'',updated:v.updated||Date.now(),deleted:!!v.deleted
+  }));
+  s.notes=(s.notes||[]).map(n=>({id:n.id||crypto.randomUUID(),text:n.text||'',date:n.date||iso(new Date()),done:!!n.done,updated:n.updated||Date.now(),deleted:!!n.deleted}));
+  const goOrder=(s.ui.gastosOrder||[]).filter(k=>DEF_GASTOS_ORDER.includes(k));
+  DEF_GASTOS_ORDER.forEach(k=>{if(!goOrder.includes(k))goOrder.push(k)});
+  s.ui.gastosOrder=goOrder;
+  s.schema=SCH;
+  if(migratedFrom)setTimeout(()=>toast(`✅ Datos importados desde ${migratedFrom}`),600);
+  return s;
+}
+
+let S=load(),cur=S.ui.start||'inicio',SUB={gastos:S.ui.gastosOrder[0]||'fistula',meds:'med'},MAS_SUB=null,TRT_FILTER='active',LT=null,showF={},RES_PERIOD='dia',RES_DATE=iso(new Date());
+if(!TABS.some(x=>x[0]===cur))cur='inicio';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const act=()=>S.records.filter(r=>!r.deleted);
+const recs=t=>act().filter(r=>r.type===t).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)||b.created-a.created);
+const scheds=()=>S.schedules.filter(x=>!x.deleted);
+const trts=()=>S.treatments.filter(x=>!x.deleted);
+const activeVitals=()=>S.vitals.filter(v=>!v.deleted).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+const activeNotes=()=>S.notes.filter(n=>!n.deleted);
+
+function calcAge(dob){
+  if(!dob)return'';
+  const b=new Date(dob+'T00:00'),n=new Date();
+  let age=n.getFullYear()-b.getFullYear();
+  const m=n.getMonth()-b.getMonth();
+  if(m<0||(m===0&&n.getDate()<b.getDate()))age--;
+  return age>=0?age+' años':'';
+}
+
+function parseDT(ds,ts){
+  if(!ds)return null;
+  const d=new Date(ds+'T'+(ts||'00:00'));
+  return isNaN(d.getTime())?null:d;
+}
+function fmtDTShort(d){
+  if(!d)return'—';
+  const td=iso(new Date()),ds=iso(d);
+  const tStr=p2(d.getHours())+':'+p2(d.getMinutes());
+  if(ds===td)return'Hoy '+tStr;
+  const tm=new Date();tm.setDate(tm.getDate()+1);
+  if(ds===iso(tm))return'Mañana '+tStr;
+  const yst=new Date();yst.setDate(yst.getDate()-1);
+  if(ds===iso(yst))return'Ayer '+tStr;
+  return ds.slice(8)+'/'+ds.slice(5,7)+' '+tStr;
+}
+
+/* ---------- Tratamientos Separados (Ciclos, Duración y Semáforo) ---------- */
+function evalTreatment(tr){
+  const doses=act().filter(r=>r.type==='med'&&(r.treatmentId===tr.id||(!r.treatmentId&&norm(r.name)===norm(tr.name)&&r.date>=tr.startDate)))
+    .map(r=>({r,dt:parseDT(r.date,r.time)}))
+    .filter(x=>x.dt)
+    .sort((a,b)=>b.dt-a.dt);
+
+  const count=doses.length;
+  const now=new Date();
+  const start=parseDT(tr.startDate,tr.startTime)||now;
+  const elapsedDays=Math.max(1,Math.floor((now-start)/864e5)+1);
+
+  let progressText=`${count} dosis aplicadas (indeterminado)`;
+  let pct=0;
+  let completed=false;
+  const lim=parseInt(tr.limit,10)||0;
+
+  if(tr.durationType==='doses'&&lim>0){
+    progressText=`Dosis ${Math.min(count,lim)} / ${lim}`;
+    pct=Math.min(100,Math.round((count/lim)*100));
+    if(count>=lim)completed=true;
+  }else if(tr.durationType==='days'&&lim>0){
+    progressText=`Día ${Math.min(elapsedDays,lim)} / ${lim} (${count} dosis)`;
+    pct=Math.min(100,Math.round((elapsedDays/lim)*100));
+    if(elapsedDays>lim)completed=true;
+  }
+
+  const finished=tr.status==='finished'||completed;
+  let semClass='sem-verde',semLabel='Al día',diffMin=9999,nextDue=null;
+
+  if(finished){
+    semClass='';
+    semLabel='Finalizado';
+  }else if(tr.freqHours>0){
+    const anchor=doses.length?doses[0].dt:start;
+    nextDue=doses.length?new Date(anchor.getTime()+tr.freqHours*36e5):new Date(start.getTime());
+    diffMin=Math.round((nextDue.getTime()-now.getTime())/60000);
+    if(diffMin<-30){semClass='sem-rojo';semLabel=`Atrasado ${Math.abs(diffMin)}m`;}
+    else if(diffMin<=30){semClass='sem-ambar';semLabel=diffMin>=0?`Toca en ${diffMin}m`:`Atrasado ${Math.abs(diffMin)}m`;}
+    else{semClass='sem-verde';semLabel=`Próx. ${fmtDTShort(nextDue)}`;}
+  }
+
+  return{count,elapsedDays,progressText,pct,finished,semClass,semLabel,diffMin,nextDue,lastDose:doses[0]?.dt||null};
+}
+
+function nextCycleNumber(name){
+  const same=trts().filter(x=>norm(x.name)===norm(name));
+  return same.length?Math.max(...same.map(x=>x.cycle||1))+1:1;
+}
+
+function openTreatmentModal(existing=null,prefillName=''){
+  const tr=existing||{};
+  ov(`<div class=card><h3>${tr.id?'✏️ Editar tratamiento':'➕ Nuevo tratamiento / ciclo'}</h3>
+    <div class=f>
+      ${fi('Medicamento','tr_name',tr.name||prefillName,'text','list=cl placeholder="Ej. Amoxicilina"')}
+      ${fi('Dosis','tr_dose',tr.dose||'','text','placeholder="Ej. 500 mg"')}
+      ${fs('Vía','tr_via',OPT_VIA,tr.via||'Oral')}
+      ${fs('Frecuencia','tr_freq',OPT_FREQ,String(tr.freqHours||''))}
+      ${fs('Duración del ciclo','tr_dur',[['indefinite','Indeterminado (continuo)'],['days','Por cantidad de días'],['doses','Por cantidad de dosis']],tr.durationType||'indefinite','onchange="q(\'tr_limw\').classList.toggle(\'hid\',this.value===\'indefinite\')"')}
+      <div id=tr_limw class="${(tr.durationType||'indefinite')==='indefinite'?'hid':''}">${fi('Cantidad (días o dosis)','tr_lim',tr.limit||'','number','min=1 step=1 placeholder="Ej. 7 o 21"')}</div>
+      ${fi('Fecha inicio','tr_sd',tr.startDate||iso(new Date()),'date')}
+      ${fi('Hora inicio','tr_st',tr.startTime||nowTime(),'time')}
+      ${fi('Nota / indicación','tr_note',tr.note||'','text')}
+    </div>
+    <div class=bar>
+      <button onclick="saveTreatment('${tr.id||''}')">Guardar ciclo</button>
+      <button class=s onclick="closeOv()">Cancelar</button>
+    </div>
+  </div>`);
+}
+
+function saveTreatment(id){
+  const name=q('tr_name').value.trim();
+  if(!name)return alert('Escribe el nombre del medicamento.');
+  const dur=q('tr_dur').value;
+  const lim=dur==='indefinite'?null:(parseInt(q('tr_lim').value,10)||0);
+  if(dur!=='indefinite'&&(!lim||lim<=0))return alert('Indica una cantidad válida de días o dosis.');
+  const freq=parseInt(q('tr_freq').value,10)||0;
+  const data={
+    name,
+    dose:q('tr_dose').value.trim()||'1 dosis',
+    via:q('tr_via').value,
+    freqHours:freq,
+    durationType:dur,
+    limit:lim,
+    startDate:q('tr_sd').value||iso(new Date()),
+    startTime:q('tr_st').value||nowTime(),
+    note:q('tr_note').value.trim(),
+    updated:Date.now()
+  };
+  if(id){
+    Object.assign(S.treatments.find(x=>x.id===id),data);
+  }else{
+    S.treatments.push({id:crypto.randomUUID(),cycle:nextCycleNumber(name),status:'active',deleted:false,...data});
+  }
+  save();cl();closeOv();render();toast('✅ Tratamiento guardado');
+}
+
+function logTreatmentDose(trId){
+  const tr=S.treatments.find(x=>x.id===trId);if(!tr)return;
+  S.records.push(migRec({
+    id:crypto.randomUUID(),type:'med',treatmentId:tr.id,
+    date:iso(new Date()),time:nowTime(),
+    name:tr.name,dose:tr.dose,via:tr.via||'Oral',
+    note:`Ciclo #${tr.cycle||1}`,created:Date.now(),updated:Date.now(),deleted:false
+  }));
+  const ev=evalTreatment(tr);
+  if(ev.finished)tr.status='finished';
+  tr.updated=Date.now();
+  save();render();
+  toast(ev.finished?`🏁 ${tr.name} (Ciclo #${tr.cycle}) completado`:`✅ Dosis de ${tr.name} registrada`);
+}
+
+function toggleTreatmentStatus(trId){
+  const tr=S.treatments.find(x=>x.id===trId);if(!tr)return;
+  tr.status=tr.status==='finished'?'active':'finished';
+  tr.updated=Date.now();
+  save();render();
+}
+
+function restartTreatmentCycle(trId){
+  const tr=S.treatments.find(x=>x.id===trId);if(!tr)return;
+  const newTr={
+    ...tr,
+    id:crypto.randomUUID(),
+    cycle:nextCycleNumber(tr.name),
+    startDate:iso(new Date()),
+    startTime:nowTime(),
+    status:'active',
+    updated:Date.now(),
+    deleted:false
+  };
+  S.treatments.push(newTr);
+  save();render();toast(`🔄 Nuevo ciclo #${newTr.cycle} iniciado para ${tr.name}`);
+}
+
+function delTreatment(trId){
+  if(!confirm('¿Eliminar este ciclo de tratamiento? (Sus tomas históricas se conservan)'))return;
+  const tr=S.treatments.find(x=>x.id===trId);
+  if(tr){tr.deleted=true;tr.updated=Date.now();save();render();}
+}
+
+function treatmentsSection(){
+  const all=trts();
+  const list=all.filter(tr=>{
+    const ev=evalTreatment(tr);
+    return TRT_FILTER==='finished'?ev.finished:!ev.finished;
+  });
+  return`<div class=card>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0">🧬 Tratamientos por ciclo (${all.length})</h3>
+      <button style="padding:7px 12px;font-size:12.5px" onclick="openTreatmentModal()">+ Nuevo ciclo</button>
+    </div>
+    <div class=bar style="margin-top:8px">
+      <button class="${TRT_FILTER==='active'?'':'s'}" style="padding:6px 12px;font-size:12.5px" onclick="TRT_FILTER='active';render()">Activos</button>
+      <button class="${TRT_FILTER==='finished'?'':'s'}" style="padding:6px 12px;font-size:12.5px" onclick="TRT_FILTER='finished';render()">Finalizados</button>
+    </div>
+    <div style="margin-top:10px">
+      ${list.length?list.map(tr=>{
+        const ev=evalTreatment(tr);
+        const durBadge=tr.durationType==='indefinite'?'Indeterminado':tr.durationType==='days'?`${tr.limit} días`:`${tr.limit} dosis`;
+        return`<div class="trt-card ${ev.semClass}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div>
+              <b>${esc(tr.name)}</b> <span class=chip>Ciclo #${tr.cycle||1}</span> <span class=chip>${durBadge}</span>${ev.semLabel?`<span class="chip ${ev.semClass==='sem-rojo'?'pill-urg':ev.semClass==='sem-ambar'?'pill-soon':'pill-ok'}">${esc(ev.semLabel)}</span>`:''}
+              <br><small style="color:var(--mu)">${esc(tr.dose)} · ${esc(tr.via)} · Inicio: ${tr.startDate}</small>
+            </div>
+            <div style="display:flex;gap:4px">
+              ${!ev.finished?`<button style="padding:6px 10px;font-size:12px" onclick="logTreatmentDose('${tr.id}')">✅ Dosis</button>`:`<button class=s style="padding:6px 10px;font-size:12px" onclick="restartTreatmentCycle('${tr.id}')">🔄 Nuevo ciclo</button>`}
+            </div>
+          </div>
+          <div style="font-size:12.5px;margin-top:6px"><b>${ev.progressText}</b>${tr.freqHours?` · Cada ${tr.freqHours}h`:''}</div>
+          ${tr.durationType!=='indefinite'?`<div class=pbar><div style="width:${ev.pct}%"></div></div>`:''}
+          <div class=bar style="margin-top:6px">
+            <button class=s style="padding:4px 9px;font-size:11.5px" onclick="openTreatmentModal(S.treatments.find(x=>x.id==='${tr.id}'))">✏️ Editar</button>
+            <button class=s style="padding:4px 9px;font-size:11.5px" onclick="toggleTreatmentStatus('${tr.id}')">${ev.finished?'Reactivar':'Marcar finalizado'}</button>
+            <button class=del onclick="delTreatment('${tr.id}')">🗑️</button>
+          </div>
+        </div>`;
+      }).join(''):`<small style="color:var(--mu)">No hay tratamientos ${TRT_FILTER==='finished'?'finalizados':'activos'}.</small>`}
+    </div>
+  </div>`;
+}
+
+/* ---------- Recordatorios y Autoajuste 24h ---------- */
+function getMedPlan(){
+  const now=new Date(),nowMs=now.getTime(),lim24=nowMs+24*36e5;
+  const items=[];
+  scheds().filter(sc=>sc.active&&sc.freqHours>0).forEach(sc=>{
+    const doses=act().filter(r=>r.type==='med'&&(r.schedId===sc.id||(!r.schedId&&norm(r.name)===norm(sc.name))))
+      .map(r=>({r,dt:parseDT(r.date,r.time)}))
+      .filter(x=>x.dt)
+      .sort((a,b)=>b.dt-a.dt);
+    let anchor=doses.length?doses[0].dt:parseDT(sc.startDate,sc.startTime);
+    if(!anchor)return;
+    const stepMs=sc.freqHours*36e5;
+    let nextDt=doses.length?new Date(anchor.getTime()+stepMs):new Date(anchor.getTime());
+    let guard=0;
+    while(nextDt.getTime()<=lim24&&guard++<24){
+      const diffMin=Math.round((nextDt.getTime()-nowMs)/60000);
+      items.push({sched:sc,due:new Date(nextDt.getTime()),diffMin,lastDose:doses.length?doses[0].dt:null});
+      nextDt=new Date(nextDt.getTime()+stepMs);
+    }
+  });
+  return items.sort((a,b)=>a.due-b.due);
+}
+
+function logScheduledDose(schedId,customTime=false){
+  const sc=S.schedules.find(x=>x.id===schedId);if(!sc)return;
+  if(customTime){
+    ov(`<div class=card><h3>💊 Registrar toma: ${esc(sc.name)}</h3>
+      <div class=f style="margin-top:10px">
+        ${fi('Fecha real','ld_d',iso(new Date()),'date')}
+        ${fi('Hora real','ld_t',nowTime(),'time')}
+        ${fi('Cantidad','ld_q',sc.dose,'text')}
+        ${fi('Nota','ld_n','','text')}
+      </div>
+      <div class=bar>
+        <button onclick="confirmScheduledDose('${sc.id}',q('ld_d').value,q('ld_t').value,q('ld_q').value,q('ld_n').value)">✅ Confirmar</button>
+        <button class=s onclick="closeOv()">Cancelar</button>
+      </div>
+    </div>`);
+    return;
+  }
+  confirmScheduledDose(sc.id,iso(new Date()),nowTime(),sc.dose,'');
+}
+
+function confirmScheduledDose(schedId,d,t,dose,note){
+  const sc=S.schedules.find(x=>x.id===schedId);if(!sc)return;
+  const activeTr=trts().find(tr=>evalTreatment(tr).finished===false&&norm(tr.name)===norm(sc.name));
+  S.records.push(migRec({
+    id:crypto.randomUUID(),type:'med',schedId:sc.id,treatmentId:activeTr?activeTr.id:'',
+    date:d||iso(new Date()),time:t||nowTime(),name:sc.name,dose:dose||sc.dose,via:sc.via||'Oral',
+    note:note.trim(),created:Date.now(),updated:Date.now(),deleted:false
+  }));
+  if(activeTr&&evalTreatment(activeTr).finished)activeTr.status='finished';
+  save();cl();closeOv();render();
+  toast(`✅ ${sc.name} registrado`);
+}
+
+/* ---------- Prorrateo y Balance ---------- */
+function solutionMlInRange(r,from,to){
+  const totalMl=parseFloat(r.ml)||0;
+  if(totalMl<=0)return 0;
+  const startDt=parseDT(r.date,r.time||'00:00');
+  const endDt=parseDT(r.endDate||r.date,r.endTime||(r.endDate?'23:59':(r.time||'00:00')));
+  if(!S.ui.prorateInfusion||!startDt||!endDt||endDt<=startDt){
+    return (r.date>=from&&r.date<=to)?totalMl:0;
+  }
+  const winStart=new Date(from+'T00:00:00'),winEnd=new Date(to+'T23:59:59.999');
+  const ovStart=new Date(Math.max(startDt.getTime(),winStart.getTime()));
+  const ovEnd=new Date(Math.min(endDt.getTime(),winEnd.getTime()));
+  if(ovEnd<=ovStart)return 0;
+  return totalMl*((ovEnd.getTime()-ovStart.getTime())/(endDt.getTime()-startDt.getTime()));
+}
+
+function latestWeightKg(){
+  const pList=recs('peso').filter(r=>(parseFloat(r.kg)||0)>0);
+  if(pList.length)return parseFloat(pList[0].kg);
+  return parseFloat(S.profile.weight)||0;
+}
+function insensiblePerDay(){const w=latestWeightKg();return(S.ui.incInsensible&&w>0)?Math.round(w*12):0;}
+
+function calcBalance(from,to){
+  const today=iso(new Date()),effTo=to>today?today:to;
+  const list=act().filter(r=>r.date>=from&&r.date<=to);
+  let orina=0,estoma=0,fistula=0,oral=0,comidaMl=0,comidasCount=0;
+  list.forEach(r=>{
+    const v=parseFloat(r.ml)||0;
+    if(r.type==='orina')orina+=v;
+    else if(r.type==='estoma')estoma+=v;
+    else if(r.type==='fistula')fistula+=v;
+    else if(r.type==='oral')oral+=v;
+    else if(r.type==='comida'){comidasCount++;comidaMl+=v;}
+  });
+  let sol=0;
+  act().filter(r=>r.type==='solucion').forEach(r=>{sol+=solutionMlInRange(r,from,to);});
+  const d1=new Date(from+'T00:00'),d2=new Date(effTo+'T00:00');
+  const elapsedDays=effTo<from?0:Math.max(1,Math.round((d2-d1)/864e5)+1);
+  const dTotalEnd=new Date(to+'T00:00');
+  const totalPeriodDays=Math.max(1,Math.round((dTotalEnd-d1)/864e5)+1);
+  const insens=insensiblePerDay()*elapsedDays;
+  const egresos=orina+estoma+fistula+insens;
+  const ingestaLiquida=sol+oral+(S.ui.countFoodFluid?comidaMl:0);
+  const balTotal=ingestaLiquida-egresos;
+  const meta=parseFloat(S.ui.targetBal)||0;
+  const faltanteOral=Math.max(0,(meta*elapsedDays)-balTotal);
+  return{orina,estoma,fistula,insens,egresos,sol,oral,comidaMl,comidasCount,ingestaLiquida,balTotal,faltanteOral,elapsedDays,totalPeriodDays};
+}
+
+function medStatsInRange(from,to){
+  const inR=recs('med').filter(r=>r.date>=from&&r.date<=to);
+  const byName={};
+  inR.forEach(r=>{const k=(r.name||'Medicamento').trim();byName[k]=(byName[k]||0)+1;});
+  const top=Object.entries(byName).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const planCount=getMedPlan().filter(p=>{const ds=iso(p.due);return ds>=from&&ds<=to;}).length;
+  return{totalDoses:inR.length,distinctMeds:Object.keys(byName).length,top,planCount};
+}
+
+function getRanges(){
+  const d=new Date(),w
